@@ -1,0 +1,292 @@
+# Design spec
+
+What the design phase must produce on the canvas. Used only in the design phase: once the design is frozen, the canvas, `dev/design/tokens.json` and the Decision log are the design system.
+
+- The product requirements every artboard must meet (accessibility, responsive, e-commerce UX) are in `.claude/rules/product-requirements.md`, which loads automatically in every session.
+- Platform constraints are in `dev/docs/platform.md`.
+- If a `/design` request conflicts with this file, the request wins, but the conflict must be flagged in a note on the artboard and logged in the Decision log.
+
+**Scope:** UI/UX design on artboards only.
+- No Liquid, theme files, production CSS or JavaScript.
+- No framework choices.
+- No final pages with real content: the Pages level is reserved for a later phase.
+
+**Language rules**
+- Everything about the design system is in English: annotations, specs, labels, token names, component names, notes.
+- Only website copy is in the default storefront language from dev/BRIEF.md: UI text, microcopy, buttons, product names and descriptions, sample content.
+
+---
+
+## Principles
+
+- Functional minimalism.
+- Visual elegance and refinement.
+- Distinctive, recognizable identity.
+- Contemporary yet timeless.
+- Mobile First, Accessibility First, Content First.
+- User-Centered and Inclusive Design.
+- Visual and functional consistency.
+- Reduced cognitive load.
+- Product at the center.
+- Easy navigation.
+- Optimized purchase experience.
+- Balance between aesthetics, usability and conversion.
+- No dark patterns.
+- Intentional use of whitespace.
+
+Each principle translates into verifiable rules. Example: "Product at the center → in the product card the image takes up at least 70% of the height".
+
+**Anti-template.** Avoid the generic e-commerce theme look:
+- no full-screen hero with centered text over a photo as the default solution;
+- no cards with soft shadows and the same radius everywhere;
+- no decorative gradients;
+- no fonts picked out of habit (Inter, Poppins, Montserrat) without a rationale;
+- no icons inside colored circles for trust badges, no emoji;
+- no AI-design clichés: warm cream background with a terracotta accent, near-black with a single acid or vermilion accent, broadsheet layouts with hairline rules, all-caps labels above every block, middle-dot meta strings, "→" on every link, one highlighted word in a headline;
+- numbering (01 / 02 / 03) only when the content really is a sequence.
+
+**Boldness in one place.** Each direction spends its boldness on one element (the type, the imagery, a layout gesture…) and keeps the rest restrained. Remove any decoration that doesn't serve the brief.
+
+Every visual choice needs a rationale tied to the brand.
+
+---
+
+## Foundations
+
+**Colors**
+- Primary, secondary, neutral and accent palettes.
+- Semantic colors: success, warning, error, info.
+- Colors for surfaces, text, borders and dividers, interactive elements.
+- Tonal scales and combination rules.
+- Clear split between primitive and semantic tokens.
+- WCAG 2.2 AA contrast ratios computed numerically and shown next to every swatch.
+- **Section color schemes** (modeled on Shopify color schemes): 4–6 schemes, e.g. light, neutral, dark, accent and promo; the chosen set is logged in the Decision log. Each defines background, text, secondary text, borders, links, primary button and secondary button, with verified contrast. Sections use these schemes only.
+
+**Typography**
+- Primary and secondary families: fonts from the Shopify font library or with a clear web license, with system fallbacks. One family, or two clearly distinct ones; no third display face.
+- Hierarchy: display, H1–H6, body, label, caption, eyebrow/overline.
+- Weight, line height, letter spacing.
+- Fluid responsive scale, readability rules and line length (body text under 80 characters per line).
+- **Commerce typography:**
+  - price, sale price and compare-at price;
+  - unit price, "from" prices, tax included;
+  - tabular figures;
+  - currency formats per locale (€ 1.234,56 and $1,234.56).
+- Translated strings up to 30–40% longer (the longest language in dev/BRIEF.md).
+
+**Spacing**
+- 4pt/8pt modular system (choose and justify).
+- Inner and outer spacing, between components and between sections.
+- Visual density, vertical rhythm, responsive spacing, intentional whitespace.
+
+**Layout & Grid**
+- Container, columns, gutters, margins.
+- Breakpoints with explicit values, driven by content.
+- Alignment, max content widths.
+- Symmetric and asymmetric layouts, section hierarchy.
+- Ultrawide support.
+
+**Borders & Elevation**
+- Widths, radius, border colors, dividers.
+- Shadows, elevation levels, overlay, opacity.
+- Rules for using depth.
+
+**Iconography**
+- Uniform style, standard sizes, consistent stroke.
+- Functional and decorative icons.
+- Alignment with text.
+- Always paired with a label when the meaning isn't universal.
+
+**Imagery & Art Direction**
+- Product and editorial photography.
+- Standard aspect ratios, composition, cropping with focal point.
+- Image backgrounds.
+- Galleries with video and 3D.
+- Placeholders for missing images.
+- Consistent color treatment; how to handle inconsistent photography.
+
+**Motion & Interaction**
+- Functional micro-interactions, feedback.
+- Durations, easing.
+- Enter/exit, open/close, state transitions.
+- Motion hierarchy.
+- Reduced-motion alternative.
+- No decorative or intrusive animation: no fade-and-slide-up on every section, no hover transition on every card. At most one orchestrated moment (a page-load sequence or a reveal).
+- Motion triggered by the user (open, add to cart, confirm) is welcome when it shows what changed.
+- **Every motion spec uses exact values**, so it can be built later without reinterpretation:
+  - trigger (what starts it);
+  - animated properties (prefer transform and opacity);
+  - duration in ms;
+  - easing as a cubic-bezier or spring value;
+  - start and end values;
+  - reduced-motion fallback.
+- **Choreography** (several elements moving together):
+  - stagger in ms;
+  - order;
+  - maximum total duration.
+- **"Do not animate" list:** what should stay static, and why.
+
+---
+
+## Design Tokens
+
+Three tiers:
+- **Primitive** (`color.sand.100`)
+- **Semantic** (`color.text.primary`, `color.surface.raised`)
+- **Component** (`button.primary.background.hover`)
+
+Semantic tokens reference primitives and component tokens reference semantics, never raw values.
+
+Categories:
+- colors, typography, spacing, sizing;
+- radius, border width, elevation, opacity;
+- motion, layout, aspect ratio, z-index.
+
+Hierarchical naming, consistent across all artboards. On artboards, tokens are shown as tables (name → value → reference → usage).
+
+---
+
+## Component inventory
+
+> A generic starting list. In step 0b it is pruned against dev/BRIEF.md: each removed item gets a Decision log entry ("out of scope for v1" or "provided by Shopify or an app", see dev/docs/platform.md).
+
+**Atoms**
+Text, Heading, Icon, Logo, Link, Button, Icon Button, Input, Textarea, Select, Checkbox, Radio Button, Switch, Label, Badge, Tag, Chip, Price, Rating Star, Divider, Image, Avatar, Spinner, Skeleton, Color Swatch, Tooltip, Progress Indicator.
+
+**Molecules**
+Form Field, Search Input, Quantity Selector, Price Group, Product Rating, Product Badge Group, Product Variant Selector, Color Swatch Group, Breadcrumbs, Pagination, Accordion Item, Tab Item, Navigation Item, Filter Option, Filter Chip, Price Range Filter, Sort Selector, Newsletter Input, Notification / Toast, Product Availability, Delivery Information, Discount Indicator, Free Shipping Progress, Payment Method Group, Trust Badge Group, Wishlist Button, Localization Selector.
+
+**Organisms**
+- Structure: Announcement Bar, Header, Desktop Navigation, Mega Menu, Mobile Navigation, Footer.
+- Containers: Modal, Drawer.
+- Search: Search Overlay, Predictive Search.
+- Consent: Cookie Consent Banner.
+- Product: Product Card, Product Grid, Product Gallery, Product Information, Product Purchase Form, Sticky Add to Cart (mobile), Quick Add, Size / Format Guide.
+- Related products: Product Recommendations, Product Comparison, Recently Viewed Products, Complementary Products.
+- Collections: Collection Card, Collection Navigation, Collection Filters, Filter Drawer.
+- Cart: Cart Item, Cart Drawer, Cart Summary.
+- Content and marketing: Promotional Banner, Hero Section, Editorial Section, Image with Text, Multicolumn Section, Reviews Section, Newsletter Section, FAQ Section, Trust and Benefits Section.
+
+**Templates**
+Structure, hierarchy and assembly rules only:
+- Homepage.
+- Collection List.
+- Product Listing Page (PLP).
+- Product Detail Page (PDP).
+- Search Results.
+- Cart.
+- Customer Account.
+- Login and Registration.
+- Contact.
+- About.
+- Editorial Page.
+- Blog Listing.
+- Blog Article.
+- Legal and Policy.
+- 404.
+- Password Page.
+- Gift Card.
+
+---
+
+## What a component artboard must show
+
+1. Name, atomic level and purpose.
+2. Anatomy with numbered parts.
+3. Visual hierarchy and dimensions.
+4. Variant grid.
+5. Matrix of applicable states.
+6. Mobile and desktop versions.
+7. Content behavior:
+   - min and max text;
+   - truncation;
+   - missing content;
+   - 1 item vs. many;
+   - long translation.
+8. Composition and alignment rules; for molecules and organisms, a "Composed of" list of the components it uses.
+9. Spec panel, listing the tokens used.
+10. Accessibility notes:
+    - role and accessible name;
+    - keyboard behavior;
+    - focus management;
+    - screen reader announcements.
+11. Shopify mapping (design only):
+    - whether it becomes a section, block or snippet;
+    - which settings the merchant can change in the theme editor.
+12. Concrete Do / Don't pairs, side by side.
+
+**Short spec.** Static atoms with no interaction or content variation (e.g. Divider, Spinner, Skeleton) show only points 1, 3, 4, 9, 10 and 12.
+
+**Provided by Shopify or an app.** A component the platform renders (e.g. a native cookie banner, an app widget) gets one mapping artboard instead: which of its settings exist and which token feeds each one.
+
+**States to cover where applicable**
+- Interaction: Default, Hover, Focus, Focus Visible, Active, Pressed.
+- Selection: Selected, Unselected.
+- Availability: Disabled, Read Only, Loading.
+- Feedback: Success, Warning, Error, Empty.
+- Disclosure: Expanded, Collapsed.
+- Product: Out of Stock, Unavailable, Pre-order, On Sale.
+
+---
+
+## Artboard conventions
+
+**Frames and layout**
+- Mobile frame 390 px, tablet 834 px, desktop 1440 px.
+- Templates always come in mobile and desktop versions.
+- Every artboard has a header: title, atomic level, one-line purpose.
+- One artboard per component or foundation topic.
+- **The whole design system lives on one canvas**, split into these pages:
+  1. Directions
+  2. Foundations
+  3. Tokens
+  4. Atoms
+  5. Molecules
+  6. Organisms – Structure
+  7. Organisms – Commerce
+  8. Organisms – Content
+  9. Templates – Commerce
+  10. Templates – Content & Account
+  11. Guidelines
+- Within a page, artboards follow the inventory order. Related artboards are grouped in rows, and each row has a title note.
+
+**Specs and annotations**
+- Specs and notes are annotations on the artboard, in a side panel, in English.
+- Tokens are referenced by name, never as loose values.
+
+**Content**
+- Website copy in the default storefront language, realistic for the brand's category, never lorem ipsum.
+- Edge cases always included:
+  - very long product name;
+  - 6-digit price;
+  - 0 reviews;
+  - the largest number of variants in the catalog (30+ if the brief has no figure);
+  - missing image;
+  - translation into the longest language in dev/BRIEF.md.
+
+**Microcopy**
+- Written from the shopper's point of view, in active voice ("Save changes", not "Submit").
+- One name per action across the whole flow (if the button says "Add to cart", the feedback says "Added to cart").
+- Sentence case for buttons and headings, unless the direction decides otherwise.
+- Error messages say what went wrong and how to fix it, without apologizing.
+
+**Choice notes**
+- Where there are alternatives, a note explains the trade-offs.
+
+---
+
+## Quality criteria
+
+**Tokens and contrast**
+- Every value comes from a token: no magic numbers.
+- Every planned color pair has its contrast computed; none falls below the threshold.
+
+**Completeness**
+- Every component artboard covers all 12 points of the spec (or the short spec), or states "not applicable".
+
+**Do / Don't**
+- Specific to the component and the e-commerce context, not generic rules.
+
+**Consistency**
+- Identical naming across all artboards and this file.
+- English for the system, the storefront language only for website copy.
