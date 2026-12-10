@@ -1,0 +1,14 @@
+# Dependencies and local tooling
+dev/node_modules/
+.impeccable/
+
+# Secrets and personal settings
+.env
+.env.*
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS files
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

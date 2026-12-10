@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git log)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch)",
+      "Bash(git branch --list *)",
+      "Bash(git branch --show-current)",
+      "Bash(git switch *)",
+      "Bash(git fetch)",
+      "Bash(git fetch origin)",
+      "Bash(git pull --ff-only)",
+      "Bash(git pull --ff-only origin main)",
+      "Bash(git add *)",
+      "Bash(git commit -m *)",
+      "Bash(shopify theme check *)",
+      "Bash(shopify theme dev *)",
+      "Bash(shopify theme info)",
+      "Bash(shopify theme info *)",
+      "Bash(shopify theme list)",
+      "Bash(shopify theme list *)",
+      "Bash(node dev/scripts/*)",
+      "Bash(dev/scripts/check-tokens)",
+      "Bash(./dev/scripts/check-tokens)",
+      "Bash(dev/scripts/check-raw-values)",
+      "Bash(./dev/scripts/check-raw-values)",
+      "Bash(npm --prefix dev ci)",
+      "Bash(npm --prefix dev run *)"
+    ],
+    "ask": [
+      "Bash(git merge *)",
+      "Bash(git commit --amend *)",
+      "Bash(git branch -d *)",
+      "Bash(git branch -D *)",
+      "Bash(git restore *)",
+      "Bash(git stash *)",
+      "Bash(git checkout *)",
+      "Bash(git tag *)"
+    ],
+    "deny": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git reset --hard)",
+      "Bash(git reset --hard *)",
+      "Bash(git rebase)",
+      "Bash(git rebase *)",
+      "Bash(git clean)",
+      "Bash(git clean *)",
+      "Bash(git remote *)",
+      "Bash(git config *)",
+      "Bash(git -c *)",
+      "Bash(git commit --no-verify *)",
+      "Bash(git commit -n *)",
+      "Bash(shopify theme push)",
+      "Bash(shopify theme push *)",
+      "Bash(shopify theme publish)",
+      "Bash(shopify theme publish *)",
+      "Bash(shopify theme delete)",
+      "Bash(shopify theme delete *)",
+      "Bash(shopify theme rename *)"
+    ]
+  },
+  "enabledPlugins": {
+    "shopify-ai-toolkit@claude-plugins-official": true,
+    "liquid-lsp@claude-plugins-official": true,
+    "liquid-skills@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "chrome-devtools-mcp@claude-plugins-official": true,
+    "impeccable@impeccable": true
+  },
+  "extraKnownMarketplaces": {
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-git.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+# Files in this repository that aren't part of the theme.
+# Shopify CLI must never upload, pull or watch them. Check in Phase 0 that the first
+# `shopify theme dev` run uploads nothing from these paths.
+/^dev\//
+/^\.claude\//
+/^\.githooks\//
+/^\.gitignore$/
+/^\.shopifyignore$/
