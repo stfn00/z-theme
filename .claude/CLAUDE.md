@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-<!-- Kit: shopify-claude-kit 5.0.0. Compare with the kit's CHANGELOG.md to see what this project is missing. -->
+<!-- Kit: shopify-claude-kit 5.1.0. Compare with the kit's CHANGELOG.md to see what this project is missing. -->
 
 ## Current phase: DESIGN
 

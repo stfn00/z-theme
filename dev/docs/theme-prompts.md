@@ -51,7 +51,7 @@ Follow CLAUDE.md. Set up the project. The repository root becomes the theme; eve
    - check the repository state (git status, current branch);
    - check that .gitignore (shipped with the kit) covers dev/node_modules/, .impeccable/, .env, .claude/settings.local.json and OS files;
    - make .githooks/pre-commit executable, and tell me the exact command to point git at .githooks/. I run it myself, because you may not change git config. Wait until I confirm it's done;
-   - if the repository has no commits yet, make an initial commit on main with the existing files (.claude/ with CLAUDE.md, settings.json, rules/, hooks/ and skills/; .githooks/; dev/; .gitignore; .shopifyignore);
+   - if the repository has no commits yet, make an initial commit on main with the existing files (.claude/ with CLAUDE.md, settings.json, rules/ and hooks/; .githooks/; dev/; .gitignore; .shopifyignore);
    - then create and work on branch phase-0-setup.
 2. Create the theme following https://shopify.dev/docs/storefronts/themes/getting-started/create (check it in the Shopify AI Toolkit docs). shopify theme init clones Skeleton into a new folder, so run it in a temporary folder outside the repository, then:
    - move Skeleton's theme folders (assets/, blocks/, config/, layout/, locales/, sections/, snippets/, templates/) to the repository root;
@@ -148,7 +148,7 @@ Follow CLAUDE.md. Build the JSON templates from the two Templates pages of the c
 Follow CLAUDE.md. Run find-animation-opportunities on the theme and compare its proposals with the motion tokens and the "do not animate" list on the Foundations page of the canvas. Show me the list, then implement the approved ones with animate and choreograph, using only motion tokens and covering reduced motion. Finish with animation-performance.
 ```
 
-Then, yourself: `/review-animations`.
+Then, yourself: `/emil:review-animations`.
 
 ## Phase 7 — Robustness and QA
 

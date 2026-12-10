@@ -74,13 +74,20 @@
     "security-guidance@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
     "chrome-devtools-mcp@claude-plugins-official": true,
-    "impeccable@impeccable": true
+    "impeccable@impeccable": true,
+    "emil@emilkowalski": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
       "source": {
         "source": "github",
         "repo": "pbakaus/impeccable"
+      }
+    },
+    "emilkowalski": {
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills"
       }
     }
   },
