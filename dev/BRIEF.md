@@ -43,7 +43,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
 | Policies (shipping, returns, terms of sale) | Not published. Privacy and cookie policies only. | Published, linked in the footer and at checkout |
 | Product structured data | Product without offer or price | Product with offer, price and availability |
 | Reviews | Hidden (no reviews app yet) | Shown on the product page |
-| Request form | Main conversion: a *Chi sei?* selector (*Privato*, *Ristorante*, *Negozio*, *Evento*, *Regalo aziendale*), then name, surname, email, phone, product and format, quantity, message, privacy consent. The selector routes the request. | Stays live for large quantities, restaurants, shops, events and corporate gifts |
+| Request form | Main conversion: a *Chi sei?* selector (*Privato*, *Ristorante*, *Negozio*, *Evento*, *Regalo aziendale*), then name, surname, email, phone, product and format, quantity, message, privacy consent. The selector routes the request. With *Evento* or *Regalo aziendale*, extra fields appear: event date, number of guests or pieces, personalisation wishes. One form for the whole site, embedded with the right type preselected where needed. | Stays live for large quantities, restaurants, shops, events and corporate gifts |
 
 **Regulatory note for the client (not design scope):** a registered farm business can sell its own products online under art. 4 of D.Lgs. 228/2001. Under paragraph 4-bis, it can start as soon as it sends a notice (SCIA) to the town where the farm is based. This may make the switch faster than expected. Check with the accountant.
 
@@ -69,7 +69,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
     - Results put the saffron in ISO 3632 *Categoria I*, the top grade.
     - They say chefs choose it.
   - **What makes them different:**
-    - Verifiable quality (a lab grade, not just "artisanal" claims).
+    - Lab-tested quality (a lab grade, not just "artisanal" claims).
     - A specific, photogenic place.
     - A real farming family.
     - Very small, traceable production.
@@ -78,22 +78,22 @@ The store must work in two modes, controlled by **one global theme setting** (`s
     - *Zafferano in stimmi* in small glass jars. **Hero product:** 1 g jar. The 3 g jar is the large format for restaurants and frequent cooks.
     - *Segnaposto e bomboniere* for ceremonies (weddings, christenings, communions): saffron place cards and favours. A custom order, always through the request form. ("Bomboniere" is the word people search for.)
     - Corporate gifts (*regali aziendali*), mainly at Christmas: on request, through the same form.
-      - No product page with prices or options: only a dedicated contact form (event type, event date, number of guests or pieces, personalisation wishes, message). The price is quoted by quantity.
+    - For both: no product page with prices or options. The price is quoted by quantity.
   - Price range:
     - Current prices: 0.25 g €8 (€32/g), 0.5 g €12 (€24/g), 1 g €24 (€24/g).
     - New prices (1 g capped at €26): 0.25 g **€8** (€32/g), 0.5 g **€14** (€28/g), 1 g **€26** (€26/g), 3 g **€72** (€24/g).
       - The price per gram falls as the jar grows, so the 1 g jar becomes the logical choice.
-      - All three stay inside the market range for Italian stigmas and below the certified Category I producers checked (e.g. €45/g list price for 0.5 g).
+      - All four stay inside the market range for Italian stigmas and below the certified Category I producers checked (e.g. €45/g list price for 0.5 g).
     - Market reference: Italian saffron in whole stigmas retails at about €22–39/g (benchmarks from October 2026).
     - **Positioning: certified quality at an accessible price.** The 1 g jar is just below the closest competitor (Zafferano del Matese, €28), and the 3 g jar is below its €75 3 g jar. Both are well below organic certified producers (around €44/g).
     - *Segnaposto e bomboniere* and corporate gifts: priced by quantity, on request. Contact form only.
 - **Catalog size:**
   - **Saffron: 1 product with 4 variants** (decided; the current site has 3 separate products and no 3 g).
-    - One page carries all the shared content: story, certificate, how to use, and reviews in commerce mode.
+    - One page carries all the shared content: story, quality grade, how to use, and reviews in commerce mode.
     - The price per gram can be compared at a glance.
     - The format choice goes straight into the request form.
-    - Each variant has its own photo and its own URL (`?variant=`).
-  - ***Segnaposto e bomboniere*:** a separate page with its own contact form; never a product with a price.
+    - Each variant has its own photo (the 3 g uses the 1 g photo for now) and its own URL (`?variant=`).
+  - ***Segnaposto e bomboniere*:** a separate page with the request form embedded, *Evento* preselected; never a product with a price.
   - Collections: *Zafferano*. *Idee regalo* is a content page (v1.1, see Content), not a collection, unless gift boxes are added later. *Ricette* is content, not a collection.
   - Variant types: weight: 0.25 g, 0.5 g, 1 g, 3 g.
   - Larger quantities on request (the current site has a note pointing to the form).
@@ -111,7 +111,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
       - Still a cautious figure: competitors claim 25–40 portions per gram.
       - Use the same rule everywhere: product page, cards, labels, recipes.
     - **Flowers in the jar** (from about 150 flowers per gram): 0.25 g → *circa 40 fiori*, 0.5 g → *circa 75 fiori*, 1 g → *circa 150 fiori*, 3 g → *circa 450 fiori*, all picked by hand.
-    - **Quality grade.** ISO 3632 Category I, with the current analysis certificate (PDF).
+    - **Quality grade.** ISO 3632 Category I, tested with UNIMONT protocols (University of Milan). No analysis values and no certificate anywhere on the site.
     - **Origin.** Montesarchio (BN), foot of Monte Taburno.
     - **Tasting notes.** Bitter, earthy notes with rose and honey; a bright dark-red colour. Works in sweet, savoury and spicy dishes.
     - **How to use** (already written on the current site; a good numbered component):
@@ -156,10 +156,10 @@ The store must work in two modes, controlled by **one global theme setting** (`s
 - **Competitors** (sites analysed in December 2026; use them to differ from, not to copy):
   - **Closest competitor:** Zafferano del Matese, Sassinoro (BN), https://zafferanodelmatese.com
     - Same province.
-    - Claims Category I, hand harvest at dawn and a national park, but shows no proof.
+    - Claims Category I, hand harvest at dawn and a national park, without saying who tested it or what the grade means.
     - Prices: 0.25 g €8, 0.5 g €15, 1 g €28, 3 g €75.
     - Shopify shop, bomboniere on request, field visits, reseller page, recipes, IT/EN, free shipping from €29.99.
-    - How we differ: we show the analysis (see the *Qualità* page), use a more specific place (castle, olive trees, Taburno ridge), and have a lower price.
+    - How we differ: we name the lab (UNIMONT) and explain what Category I means (see the *Qualità* page), use a more specific place (castle, olive trees, Taburno ridge), and have a lower price.
   - **Azienda Agricola Monaco**, Cilento, https://www.aziendamonaco.it
     - Stigmas at about €30/g (0.5 g and 1 g), plus liqueur and cosmetics.
     - Gives numbers on the process (about 200 flowers per gram, about 20 days of harvest).
@@ -195,6 +195,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
     - Prices: 1 g €22, 0.5 g €12; servings stated per format (1 g → 35–40).
     - Guides, FAQ and a price explainer.
     - Bomboniere and corporate gifts; Google reviews shown.
+  - Not analysed (the sites did not load): Zafferano Emiliano (https://www.zafferanoemiliano.com), Saglietti 1941 (https://www.saglietti1941.it).
   - Not a competitor: **Associazione Zafferano Italiano**, https://www.zafferanoitaliano.it
     - A non-profit association of producers.
     - It has a registered territorial trademark, a production specification and a control system.
@@ -266,7 +267,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
       - a ***Il territorio* page**:
         - *la Dormiente del Sannio*, the Montesarchio castle, the olive trees;
         - pairings with the local wines (Aglianico del Taburno, Falanghina), reused later in the recipes.
-      - a ***Qualità* page**: what ISO 3632 measures (colour, aroma and bitterness, i.e. crocin, safranal and picrocrocin), Category I, the certificate, and the analysis values with no harvest year;
+      - a ***Qualità* page**: what ISO 3632 measures (colour, aroma and bitterness, i.e. crocin, safranal and picrocrocin), what Category I means, and that the saffron is tested with UNIMONT protocols (University of Milan). No analysis values and no certificate;
       - a short **FAQ** (5–6 questions): stimmi or powder, how much to use, storage, why it costs so much.
         - The longest answer is **how to recognise real saffron**: powders can be cut with turmeric, calendula, beetroot or colourings, while whole stigmas cannot be faked so easily.
       - a ***Come si usa* page**, reached from the QR code on the jar tag (see Packaging): the three steps and the doses for each format. It is written for people who received the jar as a gift.
@@ -291,7 +292,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
   - **Claims.**
     - Remove the medicinal claim on the current product page (*proprietà … medicinali*). Health claims not authorised under EU Reg. 1924/2006 are not allowed.
     - *Senza prodotti chimici / metodi naturali* is fine. Don't say *biologico* / organic without certification.
-    - Show *Categoria I* only while it is backed by a current analysis.
+    - Show *Categoria I* only while it is backed by a current analysis. The analysis is kept on file, not published.
   - **Privacy.** The request form needs the GDPR consent checkbox (already present) and a link to the privacy policy.
   - **Shipping** (commerce mode):
     - Small, light, non-perishable parcels.
