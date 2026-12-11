@@ -6,15 +6,16 @@ The only file read at every session start, so keep it short. Update it in place 
 
 - **Phase:** design (becomes "theme development" at the handoff)
 - **Design version:** in progress (becomes "v1.0 — approved YYYY-MM-DD" at the handoff)
-- **Canvas link:** — (the single design canvas, created in design step 1)
+- **Canvas link:** — (the single design canvas, created in design step 0c)
 - **Canvas files:** — (path of the canvas's `project/` folder in the working tree)
+- **Chosen rebranding:** — (entry number, after design step 0c)
 - **Chosen visual direction:** — (entry number, after design step 1)
 - **Tokens:** `dev/design/tokens.json` (from design step 2), validated by `dev/scripts/validate-tokens.mjs`
 - **Open decisions:** D-012 (30-day lowest price source, before the commerce switch), D-020 (list price in catalog mode and remote delivery: ask the accountant)
 
 ## Next
 
-- Design step 1 (Directions): create the single canvas. Follow D-026 for the palette range, D-025 for the logo and D-014 for fonts.
+- Design step 0c (Rebranding): create the single canvas and fill the Rebranding page with 5 proposals (dev/docs/design-prompts.md). The logo may be redrawn, crocus optional (D-047); D-014 for fonts.
 
 ## Design steps
 
@@ -24,6 +25,7 @@ Mark a step ☑ when done. For steps worked in batches (3, 4, 6), write the prog
 |---|---|
 | 0a · Shopify constraints and platform decisions | ☑ |
 | 0b · Brief stress test and inventory pruning | ☑ |
+| 0c · Rebranding | ☐ |
 | 1 · Directions | ☐ |
 | 2 · Foundations, Tokens, tokens.json | ☐ |
 | 3 · Atoms | ☐ |

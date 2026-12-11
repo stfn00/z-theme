@@ -253,17 +253,18 @@ Structure, hierarchy and assembly rules only:
 - Every artboard has a header: title, atomic level, one-line purpose.
 - One artboard per component or foundation topic.
 - **The whole design system lives on one canvas**, split into these pages:
-  1. Directions
-  2. Foundations
-  3. Tokens
-  4. Atoms
-  5. Molecules
-  6. Organisms – Structure
-  7. Organisms – Commerce
-  8. Organisms – Content
-  9. Templates – Commerce
-  10. Templates – Content & Account
-  11. Guidelines
+  1. Rebranding
+  2. Directions
+  3. Foundations
+  4. Tokens
+  5. Atoms
+  6. Molecules
+  7. Organisms – Structure
+  8. Organisms – Commerce
+  9. Organisms – Content
+  10. Templates – Commerce
+  11. Templates – Content & Account
+  12. Guidelines
 - Within a page, artboards follow the inventory order. Related artboards are grouped in rows, and each row has a title note.
 
 **Specs and annotations**

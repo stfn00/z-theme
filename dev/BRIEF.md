@@ -64,6 +64,23 @@ Items not designed in v1. The commerce switch needs no redesign and no rebuild e
 
 ---
 
+## Directions to include
+
+Directions that design step 1 must include among its five, adapted to the chosen rebranding (D-047).
+
+**Categoria I — proof, not adjectives.** Kept from the first step 1 run (2026-12-11), which was undone to add the rebranding step.
+- **Concept:** the site reads like the analysis sheet behind the jar. The strongest differentiator is the lab grade (ISO 3632 Categoria I, UNIMONT protocols, every harvest), so the proof becomes the interface. Figures explain the price: about 150 flowers and about 30 minutes of hand work per gram, 3–4 weeks of harvest.
+- **Boldness in one place, the layout:** a ruled 12-column grid of labelled cells, like a datasheet or a seed-catalogue index card. Rules only where a cell holds a fact, never as editorial decoration (avoids the "broadsheet with hairline rules" cliché).
+- **Signal:** one key fact per screen marked by a saffron-yellow fill, like a highlighter on a report. Never a highlighted word inside a headline.
+- **Type idea:** a sans for statements plus a monospace for field labels, formats and figures (first run: IBM Plex Sans + IBM Plex Mono). Mono labels in sentence case, never all caps.
+- **Shape:** radius 0, 1 px ink rules forming cells, square buttons, dense spacing.
+- **Photography:** specimen views (jar front-on and from above, stigmas in macro), square crops inside cells with a caption that measures them (format, flowers, place, month); neutral white balance; landscapes as small evidence of place.
+- **Motion:** mechanical, 120 ms state changes; one moment: the saffron highlight draws across the key fact once (scaleX 0 → 1, 400 ms).
+- **First-run palette (to adapt):** white, lab grey #F1F3F5, lab ink #14202E, ink 70 #4A5563, saffron signal #F7C230, stigma red #B4202E.
+- **Known risks:** clinical for gift buyers and ceremonies (the Regali pages need warmer photography inside the same grid); no analysis values may appear, so cells name what is measured, never the numbers.
+
+---
+
 ## Brand brief
 
 - **Who they are:**
