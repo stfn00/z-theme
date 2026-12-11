@@ -19,33 +19,48 @@ The more precise this brief is, the less generic the design will be. Write in En
 | Currencies | EUR |
 | Domains | One domain: `zafferanodeltaburno.it` (live). Add English as a subfolder (`/en/`). `.it` is an EU country-code domain, so check P2 in dev/docs/platform.md. The old WordPress is not accessible, but the client can log in to the domain registrar, so DNS can be pointed to Shopify. |
 | Sales mode at launch | **Catalog.** No online sales: the company cannot sell online yet. See "Sales modes" below. |
-| Sales mode later | **Commerce.** Target: during 2027. Switched on with one setting, with no redesign and no rebuild. |
+| Sales mode later | **Commerce.** Target: during 2027. Switched on with one setting, with no redesign and no rebuild, except the items in "Designed later" below. |
 | EU price rules apply (Omnibus, 30-day lowest price) | yes, from the commerce switch. In catalog mode prices are not shown. Build the components now. |
 | Shopify plan | Basic; payments stay off until the switch. |
-| Planned apps | **At launch:** native Shopify contact form (requests, *Segnaposto e bomboniere*, corporate gifts); Shopify Email (news and seasonal updates). **At the commerce switch:** Shopify Shipping (labels, see Shipping below); product reviews; Italian e-invoicing for B2B (fatturazione elettronica / SDI); gift message at checkout. |
-| Out of scope for v1 | Subscriptions, wishlist, loyalty program, B2B portal, blog, pre-orders, harvest year on the storefront, review widgets (a Google reviews block may come later). Large quantities, chef orders, place cards, favours and corporate gifts go through the request form. Recipes: v1.1 (see Content). Later ideas: field visits during flowering, derived products (liqueur, honey, biscuits). |
+| Planned apps | **At launch:** native Shopify contact form (requests, *Segnaposto e bomboniere*, corporate gifts); Shopify Email (news and seasonal updates); Google & YouTube (GA4) and Facebook & Instagram (Meta pixel), plus one custom pixel for the request-form Lead event (see Tracking below). **At the commerce switch:** Shopify Shipping (labels, see Shipping below); a product reviews app (chosen and designed at the switch, see "Designed later"). No e-invoicing app and no gift message (D-017, D-018). |
+| Edge-case sizes | Scaled to this catalog (D-029): longest total *€ 1.234,56* (4 digits), at most 4 variants, plus a very long product name and the length test in the longest language. Replaces the generic 6-digit price in dev/docs/design-spec.md. |
+| Out of scope for v1 | Subscriptions, wishlist, loyalty program, B2B portal, blog, pre-orders, harvest year on the storefront, review widgets (a Google reviews block may come later), gift message, gift cards, e-invoicing app. Large quantities, chef orders, place cards, favours and corporate gifts go through the request form. Recipes: v1.1 (see Content). Later ideas: field visits during flowering, derived products (liqueur, honey, biscuits). |
 
 ---
 
 ## Sales modes
 
-The store must work in two modes, controlled by **one global theme setting** (`sales_mode: catalog | commerce`). Every purchase-related component is designed, built and tested in both states now. On switch day the only work is to flip the setting, turn on payments and shipping, and publish the policies.
+The store must work in two modes, controlled by **one global theme setting** (`sales_mode: catalog | commerce`). Every purchase-related component is designed, built and tested in both states now, except the items in "Designed later". On switch day the only work is to flip the setting, turn on payments and shipping, and publish the policies.
 
 | Element | Catalog mode (launch) | Commerce mode (2027) |
 |---|---|---|
-| Price | Hidden. Show *Prezzo su richiesta*. (The current site says *Prezzo non disponibile*: don't keep that wording.) | Price, with unit price per gram. Omnibus 30-day lowest price when on sale. |
+| Price | Hidden. Show *Prezzo su richiesta*. (The current site says *Prezzo non disponibile*: don't keep that wording.) Open: showing the list price in catalog mode depends on the accountant (D-020); if yes, catalog mode reuses the commerce price block next to *Richiedi informazioni*, with no new components. | Price, with unit price per gram. Omnibus 30-day lowest price when on sale. |
 | Main CTA (product card, product page) | *Richiedi informazioni*. Opens the request form, pre-filled with product and format. | *Aggiungi al carrello* |
 | Format selector (0.25 / 0.5 / 1 / 3 g) | Visible. The selected format goes into the request. | Visible. Sets the variant and the price. |
 | Cart icon, cart drawer, cart page, checkout | Hidden and unreachable. `/cart` redirects to the request form. | Active |
-| Stock / sold-out state | Not expected: the product is always available. Fallback only: *Esaurito*, with *Richiedi informazioni* as the CTA | Same fallback, plus quantity limits |
+| Stock / sold-out state | Not expected: the product is always available. Fallback only: *Esaurito*, with *Richiedi informazioni* as the CTA | Same fallback, plus a limit of 5 per format in the cart. At the limit: *Ti servono quantità maggiori? Richiedi un preventivo*, linking to the request form. |
 | *Segnaposto e bomboniere*, corporate gifts | Request form only | Request form only (custom order, never in the cart) |
 | Shipping and returns info on the product page | Hidden | Shown |
 | Policies (shipping, returns, terms of sale) | Not published. Privacy and cookie policies only. | Published, linked in the footer and at checkout |
 | Product structured data | Product without offer or price | Product with offer, price and availability |
-| Reviews | Hidden (no reviews app yet) | Shown on the product page |
-| Request form | Main conversion: a *Chi sei?* selector (*Privato*, *Ristorante*, *Negozio*, *Evento*, *Regalo aziendale*), then name, surname, email, phone, product and format, quantity, message, privacy consent. The selector routes the request. With *Evento* or *Regalo aziendale*, extra fields appear: event date, number of guests or pieces, personalisation wishes. One form for the whole site, embedded with the right type preselected where needed. | Stays live for large quantities, restaurants, shops, events and corporate gifts |
+| Reviews | Hidden (no reviews app yet) | Not designed in v1: designed at the switch, with the app (see "Designed later") |
+| Customer accounts | Hidden: no account link in the header | Guest checkout allowed; `<shopify-account>` in the header |
+| Request form | Main conversion: a *Chi sei?* selector (*Privato*, *Ristorante*, *Negozio*, *Evento*, *Regalo aziendale*), then name, surname, email, phone (optional), message, privacy consent. All requests reach one inbox (the store's sender address; the subject can't be changed): the request type is the first line of the email. Extra fields by type: *Privato*, *Ristorante*, *Negozio* → format and quantity (no separate product field); *Ristorante*, *Negozio*, *Regalo aziendale* → *Ragione sociale* (no invoice fields: see B2B below); *Evento* → event date, number of guests, personalisation wishes; *Regalo aziendale* → delivery date, number of pieces, personalisation wishes. A distinct success state (it is the Lead conversion, see Tracking). One form for the whole site, embedded with the right type preselected where needed. | Stays live for large quantities, restaurants, shops, events and corporate gifts |
+| After a request | The farm replies by email within 2 working days and agrees pickup or delivery directly. The success state says so (*Cosa succede ora*); its final wording waits for the accountant (D-020). | Same, for requests |
 
-**Regulatory note for the client (not design scope):** a registered farm business can sell its own products online under art. 4 of D.Lgs. 228/2001. Under paragraph 4-bis, it can start as soon as it sends a notice (SCIA) to the town where the farm is based. This may make the switch faster than expected. Check with the accountant.
+**Regulatory note for the client (not design scope):** a registered farm business can sell its own products online under art. 4 of D.Lgs. 228/2001. Under paragraph 4-bis, it can start as soon as it sends a notice (SCIA) to the town where the farm is based. This may make the switch faster than expected. Check with the accountant, together with two questions raised in design step 0b (D-020): can the list price be shown in catalog mode, and does delivery paid remotely after an email request already count as distance selling (*vendita a distanza*)? Pickup at the farm is direct farm sale.
+
+---
+
+## Designed later
+
+Items not designed in v1. The commerce switch needs no redesign and no rebuild except for these. Each one has a Decision log entry; add a row before leaving anything undesigned.
+
+| Item | Designed when | Why | Decision |
+|---|---|---|---|
+| Product reviews (Rating Star, Product Rating, Reviews Section; 0-reviews state) | At the commerce switch, with the chosen app | No reviews app until then | D-015, D-038 |
+| Recipes (Blog Listing and Blog Article templates) | v1.1 | Recipes are v1.1 content | D-039 |
+| Product Gallery video and 3D states | When video or 3D assets exist | No assets today; v1 galleries are images only | D-040 |
 
 ---
 
@@ -65,9 +80,9 @@ The store must work in two modes, controlled by **one global theme setting** (`s
     - Stigmas separated by hand (*mondatura*) and dried the same day, at a controlled temperature. They are dried, not toasted (*essiccato e non tostato*).
     - Sold only as whole stigmas (*stimmi interi*), never powder.
   - **Proof of quality:**
-    - Lab-tested with UNIMONT protocols (University of Milan).
+    - Lab-tested with UNIMONT protocols (University of Milan); the analysis is repeated every harvest. Site wording: *analizzato secondo i protocolli UNIMONT (Università di Milano)*, not "tested by UNIMONT" unless UNIMONT's own lab runs it (D-027).
     - Results put the saffron in ISO 3632 *Categoria I*, the top grade.
-    - They say chefs choose it.
+    - They say chefs choose it. Not used as a claim on the site (no names can back it, D-027): chefs are addressed directly on *Per ristoranti e negozi*.
   - **What makes them different:**
     - Lab-tested quality (a lab grade, not just "artisanal" claims).
     - A specific, photogenic place.
@@ -79,6 +94,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
     - *Segnaposto e bomboniere* for ceremonies (weddings, christenings, communions): saffron place cards and favours. A custom order, always through the request form. ("Bomboniere" is the word people search for.)
     - Corporate gifts (*regali aziendali*), mainly at Christmas: on request, through the same form.
     - For both: no product page with prices or options. The price is quoted by quantity.
+    - Corporate gifts get a short *Regali aziendali* page in v1, same template as *Segnaposto e bomboniere*, with the form preselected on *Regalo aziendale* (D-023).
   - Price range:
     - Current prices: 0.25 g €8 (€32/g), 0.5 g €12 (€24/g), 1 g €24 (€24/g).
     - New prices (1 g capped at €26): 0.25 g **€8** (€32/g), 0.5 g **€14** (€28/g), 1 g **€26** (€26/g), 3 g **€72** (€24/g).
@@ -94,7 +110,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
     - The format choice goes straight into the request form.
     - Each variant has its own photo (the 3 g uses the 1 g photo for now) and its own URL (`?variant=`).
   - ***Segnaposto e bomboniere*:** a separate page with the request form embedded, *Evento* preselected; never a product with a price.
-  - Collections: *Zafferano*. *Idee regalo* is a content page (v1.1, see Content), not a collection, unless gift boxes are added later. *Ricette* is content, not a collection.
+  - Collections: *Zafferano*. Its page shows one card per format (four cards, each linking to `?variant=`), so the formats can be compared at once (D-022). *Idee regalo* is a content page (v1.1, see Content), not a collection, unless gift boxes are added later. *Ricette* is content, not a collection.
   - Variant types: weight: 0.25 g, 0.5 g, 1 g, 3 g.
   - Larger quantities on request (the current site has a note pointing to the form).
   - Special cases:
@@ -139,6 +155,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
     - Companies buying Christmas gifts.
     - Locals and visitors to the Sannio.
   - Traffic sources and devices: likely mostly mobile, from Instagram and Facebook (both linked in the footer), word of mouth and local events.
+  - **Tracking** (D-030): GA4 through the Google & YouTube app, Meta pixel through the Facebook & Instagram app, and one custom pixel that sends a Lead event on request-form submission (`form_submitted`), with Marketing and Analytics consent required. Shopify's native cookie banner stays; its texts name analytics and marketing cookies. Launch gate: in the preview, after *Rifiuta*, nothing is sent; if the Google app still fires, GA4 moves to a custom pixel with Google Consent Mode set by hand.
 - **Brand personality:** rooted, genuine, warm, precise, unhurried.
 - **Reference brands:** none.
 - **What to avoid:**
@@ -213,6 +230,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
     - Lilac crocus with three red stigmas, next to "Zafferano" in a red handwritten script, with "DEL TABURNO" in very small caps.
     - There is also a circular badge version: the crocus inside the ring text "ZAFFERANO DEL TABURNO".
     - The crocus mark is strong and simple; keep it.
+    - **The logo files stay unchanged** (D-025). "DEL TABURNO" stays legible through size only: the horizontal logo has a minimum display width at which it is readable (measured in design step 3, mobile header included). Where that width doesn't fit, use the circular badge. The crocus alone only where the full name appears nearby (e.g. favicon).
     - Source files: `dev/resources/media/logo/`.
   - **Current palette** (sampled by eye from screenshots, approximate):
     - cream / butter yellow, header band: ~#FDEFC9
@@ -221,6 +239,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
     - pale lavender, footer: ~#E8EAF5
     - lavender-grey, bottom bar: ~#BCC1D8
     - The three product colours (crocus violet, stigma red, saffron yellow) are already the basis. Keep them, but refine them into a coherent system.
+    - For the directions (D-026): the three hues are anchors, not fixed values. Directions differ in which hue leads, the proportions and the neutrals; at least three of the five use no cream background.
   - **Current typefaces:**
     - Headings: a bold brush script.
     - Body: a neutral grotesque (Inter or similar).
@@ -230,6 +249,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
     - blob-shaped image masks;
     - centred split navigation around the logo.
     - Note: the menu has a broken placeholder item, *emptyo*.
+    - None of these motifs, the brush-script headings or the cream band carries over by default; only the crocus mark is guaranteed continuity (D-026).
   - **Photography** (own, mostly smartphone, natural light; usable with editing):
     - **Direction:** hero images show the place (the castle, olive trees, the Taburno ridge at dawn), which no competitor has. Flowers and baskets are supporting images, not the opening ones.
     - **Strong:**
@@ -245,6 +265,7 @@ The store must work in two modes, controlled by **one global theme setting** (`s
       - people at harvest;
       - the drying step;
       - gift packaging, *segnaposto e bomboniere*.
+    - Design doesn't wait for them (D-031): existing photos, plus placeholders at the real aspect ratios for missing shots. The Imagery artboard carries a shot list (subject, ratio, light, crop) for the client's photographer.
     - Originals: in `dev/resources/media/foto/`.
     - **Product photos:** the jar shots in `dev/resources/media/vasetti/` (front of the 0.25 g, 0.5 g and 1 g jars, plus a top view) are the official product photos. The 3 g variant uses the 1 g photo (`vasetto-1-fronte.jpg`) for now, until it has its own shot. They are on a wood-effect background, not on a neutral or cut-out one. Product cards and the product gallery must look good with that background.
   - **Packaging:**
@@ -273,7 +294,12 @@ The store must work in two modes, controlled by **one global theme setting** (`s
       - a ***Come si usa* page**, reached from the QR code on the jar tag (see Packaging): the three steps and the doses for each format. It is written for people who received the jar as a gift.
       - **captions on the gallery** (the current *Qualche scatto rubato alla natura*): one line per photo saying where, when and what it shows;
       - a *Per ristoranti e negozi* page;
-      - a *Segnaposto e bomboniere* page.
+      - a *Segnaposto e bomboniere* page;
+      - a *Regali aziendali* page (D-023).
+    - **Navigation** (D-024):
+      - main menu: *Zafferano* (collection) · *La nostra storia* (*Dal fiore al vasetto*, *Qualità*, *Il territorio*, *Chi siamo*) · *Regali* (*Segnaposto e bomboniere*, *Regali aziendali*) · *Per ristoranti e negozi* · *Contatti*;
+      - footer: also *FAQ*, *Come si usa* and the legal pages;
+      - contact always in the header and the footer.
     - v1.1:
       - **recipes by course** (*antipasti*, *primi*, *secondi*, *dolci*), well beyond risotto, each with a Sannio wine pairing.
       - a ***Idee regalo* page** for occasions (Christmas, ceremonies, corporate gifts), leading to the request form with the right type preselected.
@@ -302,5 +328,9 @@ The store must work in two modes, controlled by **one global theme setting** (`s
       - Parcels can be dropped at any post office near Montesarchio.
     - **Packing:** the jar is glass. Use a small, padded, branded box, sized to fit one to three jars.
     - **Free-shipping threshold:** €30 (e.g. a 1 g jar plus a 0.25 g jar). Competitors set it between €15 and €30.
-  - **B2B.** Italian business customers need e-invoices through SDI. Collect VAT number / codice fiscale and SDI code or PEC.
+  - **B2B.** Italian business customers need e-invoices through SDI (D-018):
+    - online checkout is for consumers only, with Shopify's native *Codice Fiscale* and *PEC* fields;
+    - every business order (restaurants, shops, corporate gifts) goes through the request form;
+    - invoice data (P.IVA, SDI code or PEC) is collected by email when the quote is confirmed, not on the form;
+    - no e-invoicing app: invoicing stays with the accountant.
   - No age checks, restricted destinations or hazardous goods.
