@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-<!-- Kit: shopify-claude-kit 6.2.0. Compare with the kit's CHANGELOG.md to see what this project is missing. -->
+<!-- Kit: shopify-claude-kit 6.2.1. Compare with the kit's CHANGELOG.md to see what this project is missing. -->
 
 ## Current phase: DESIGN
 
@@ -8,7 +8,6 @@
 
 <!-- With a brand phase ("Branding" in dev/BRIEF.md is "keep name" or "from naming"), the project starts in the brand phase:
 before the first commit, the two lines above become "## Current phase: BRAND" and "@../dev/docs/brand-workflow.md", and "Phase" in dev/STATE.md becomes brand.
-In a project already in design, this switch happens on the branch of brand step 0 (dev/docs/brand-prompts.md, "A project already in design").
 At the brand handoff (dev/docs/brand-prompts.md, "Handoff to design") they go back to DESIGN and design-workflow.md.
 At the design handoff (dev/docs/design-prompts.md, "Handoff to theme development") they become
 "## Current phase: THEME DEVELOPMENT" and "@../dev/docs/theme-workflow.md" (imports are relative to this file). Start a new session after each switch. -->

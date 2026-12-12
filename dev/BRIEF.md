@@ -24,8 +24,8 @@ The more precise this brief is, the less generic the design will be. Write in En
 | Sales mode later | **Commerce.** Target: during 2027. Switched on with one setting, with no redesign and no rebuild, except the items in "Designed later" below. |
 | EU price rules apply (Omnibus, 30-day lowest price) | yes, from the commerce switch. In catalog mode prices are not shown. Build the components now. |
 | Shopify plan | Basic; payments stay off until the switch. |
-| Planned apps | **At launch:** native Shopify contact form (requests, *Segnaposto e bomboniere*, corporate gifts); Shopify Email (news and seasonal updates); Google & YouTube (GA4) and Facebook & Instagram (Meta pixel), plus one custom pixel for the request-form Lead event (see Tracking below). **At the commerce switch:** Shopify Shipping (labels, see Shipping below); a product reviews app (chosen and designed at the switch, see "Designed later"). No e-invoicing app and no gift message (D-017, D-018). |
-| Edge-case sizes | Scaled to this catalog (D-029): longest total *€ 1.234,56* (4 digits), at most 4 variants per product (the saffron and each oil have 4), plus a very long product name and the length test in the longest language. Replaces the generic 6-digit price in dev/docs/design-spec.md. |
+| Planned apps | **At launch:** native Shopify contact form (requests, *Segnaposto e bomboniere*, corporate gifts); Shopify Email (news and seasonal updates); Google & YouTube (GA4) and Facebook & Instagram (Meta pixel), plus one custom pixel for the request-form Lead event (see Tracking below). **At the commerce switch:** Shopify Shipping (labels, see Shipping below); a product reviews app (chosen and designed at the switch, see "Designed later"). No e-invoicing app and no gift message. |
+| Edge-case sizes | Scaled to this catalog: longest total *€ 1.234,56* (4 digits), at most 4 variants per product (the saffron and each oil have 4), plus a very long product name and the length test in the longest language. Replaces the generic 6-digit price in dev/docs/design-spec.md. |
 | Out of scope for v1 | Subscriptions, wishlist, loyalty program, B2B portal, blog, pre-orders, review widgets (a Google reviews block may come later), gift message, gift cards, e-invoicing app. Large quantities, chef orders, place cards, favours and corporate gifts go through the request form. Recipes: v1.1 (see Content). Saffron biscuits are in the planned portfolio (see "Branding"): the brand phase plans for them, the v1 storefront doesn't sell them. No field visits. |
 
 ---
@@ -38,7 +38,7 @@ The modes apply to every product line: saffron and olive oil.
 
 | Element | Catalog mode (launch) | Commerce mode (2027) |
 |---|---|---|
-| Price | Hidden. Show *Prezzo su richiesta*. (The current site says *Prezzo non disponibile*: don't keep that wording.) Open: showing the list price in catalog mode depends on the accountant (D-020); if yes, catalog mode reuses the commerce price block next to *Richiedi informazioni*, with no new components. | Price, with unit price per gram (saffron) or per litre (oil). Omnibus 30-day lowest price when on sale. |
+| Price | Hidden. Show *Prezzo su richiesta*. (The current site says *Prezzo non disponibile*: don't keep that wording.) Open: showing the list price in catalog mode depends on the accountant; if yes, catalog mode reuses the commerce price block next to *Richiedi informazioni*, with no new components. | Price, with unit price per gram (saffron) or per litre (oil). Omnibus 30-day lowest price when on sale. |
 | Main CTA (product card, product page) | *Richiedi informazioni*. Opens the request form, pre-filled with product and format. | *Aggiungi al carrello* |
 | Format selector (saffron 0.25 / 0.5 / 1 / 3 g; oil 0.25 / 0.5 / 1 l bottle, 5 l tin) | Visible. The selected format goes into the request. | Visible. Sets the variant and the price. |
 | Cart icon, cart drawer, cart page, checkout | Hidden and unreachable. `/cart` redirects to the request form. | Active |
@@ -50,21 +50,21 @@ The modes apply to every product line: saffron and olive oil.
 | Reviews | Hidden (no reviews app yet) | Not designed in v1: designed at the switch, with the app (see "Designed later") |
 | Customer accounts | Hidden: no account link in the header | Guest checkout allowed; `<shopify-account>` in the header |
 | Request form | Main conversion: a *Chi sei?* selector (*Privato*, *Ristorante*, *Negozio*, *Evento*, *Regalo aziendale*), then name, surname, email, phone (optional), message, privacy consent. All requests reach one inbox (the store's sender address; the subject can't be changed): the request type is the first line of the email. Extra fields by type: *Privato*, *Ristorante*, *Negozio* → product, format and quantity (product: saffron, *Olio Serra* or *Olio Ciri*); *Ristorante*, *Negozio*, *Regalo aziendale* → *Ragione sociale* (no invoice fields: see B2B below); *Evento* → event date, number of guests, personalisation wishes; *Regalo aziendale* → delivery date, number of pieces, personalisation wishes. A distinct success state (it is the Lead conversion, see Tracking). One form for the whole site, embedded with the right type preselected where needed. | Stays live for large quantities, restaurants, shops, events and corporate gifts |
-| After a request | The farm replies by email within 2 working days and agrees pickup or delivery directly. The success state says so (*Cosa succede ora*); its final wording waits for the accountant (D-020). | Same, for requests |
+| After a request | The farm replies by email within 2 working days and agrees pickup or delivery directly. The success state says so (*Cosa succede ora*); its final wording waits for the accountant. | Same, for requests |
 
-**Regulatory note for the client (not design scope):** a registered farm business can sell its own products online under art. 4 of D.Lgs. 228/2001. Under paragraph 4-bis, it can start as soon as it sends a notice (SCIA) to the town where the farm is based. This may make the switch faster than expected. Check with the accountant, together with three questions: can the list price be shown in catalog mode, and does delivery paid remotely after an email request already count as distance selling (*vendita a distanza*)? (both D-020); does the oil count as the farm's own product under the same article (own olives, milled by the farm or by a contract mill)? Pickup at the farm is direct farm sale.
+**Regulatory note for the client (not design scope):** a registered farm business can sell its own products online under art. 4 of D.Lgs. 228/2001. Under paragraph 4-bis, it can start as soon as it sends a notice (SCIA) to the town where the farm is based. This may make the switch faster than expected. Check with the accountant, together with three questions: can the list price be shown in catalog mode? Does delivery paid remotely after an email request already count as distance selling (*vendita a distanza*)? Does the oil count as the farm's own product under the same article (own olives, milled by the farm or by a contract mill)? Pickup at the farm is direct farm sale.
 
 ---
 
 ## Designed later
 
-Items not designed in v1. The commerce switch needs no redesign and no rebuild except for these. Each one has a Decision log entry; add a row before leaving anything undesigned.
+Items not designed in v1. The commerce switch needs no redesign and no rebuild except for these. Add a row, and a Decision log entry, before leaving anything undesigned.
 
-| Item | Designed when | Why | Decision |
-|---|---|---|---|
-| Product reviews (Rating Star, Product Rating, Reviews Section; 0-reviews state) | At the commerce switch, with the chosen app | No reviews app until then | D-015, D-038 |
-| Recipes (Blog Listing and Blog Article templates) | v1.1 | Recipes are v1.1 content | D-039 |
-| Product Gallery video and 3D states | When video or 3D assets exist | No assets today; v1 galleries are images only | D-040 |
+| Item | Designed when | Why |
+|---|---|---|
+| Product reviews (Rating Star, Product Rating, Reviews Section; 0-reviews state) | At the commerce switch, with the chosen app | No reviews app until then |
+| Recipes (Blog Listing and Blog Article templates) | v1.1 | Recipes are v1.1 content |
+| Product Gallery video and 3D states | When video or 3D assets exist | No assets today; v1 galleries are images only |
 
 ---
 
@@ -96,7 +96,7 @@ Describes the company as it should become. What exists today is under "Branding"
     - The olive trees are treated: the saffron's "no chemicals" claim doesn't extend to the oil (the treatments are not communicated).
     - No farm figures (kg of olives per litre, hours from tree to mill): use general figures, written as approximate, or none.
   - **Proof of quality:**
-    - Saffron: lab-tested with UNIMONT protocols (University of Milan); the analysis is repeated every harvest. Site wording: *analizzato secondo i protocolli UNIMONT (Università di Milano)*, not "tested by UNIMONT" unless UNIMONT's own lab runs it (D-027). Results put the saffron in ISO 3632 *Categoria I*, the top grade.
+    - Saffron: lab-tested with UNIMONT protocols (University of Milan); the analysis is repeated every harvest. Site wording: *analizzato secondo i protocolli UNIMONT (Università di Milano)*, not "tested by UNIMONT" unless UNIMONT's own lab runs it. Results put the saffron in ISO 3632 *Categoria I*, the top grade.
     - Oil: chemical analysis of the 2026 harvest. Both oils are well inside the extra virgin limits (acidity ≤ 0.8, peroxides ≤ 20, K232 ≤ 2.50, K268 ≤ 0.22, ΔK ≤ 0.01); *Serra* is the cleaner of the two, which backs its higher price.
 
       | 2026 harvest | Acidity (%) | Peroxides (meq O₂/kg) | K232 | K268 | ΔK |
@@ -106,7 +106,7 @@ Describes the company as it should become. What exists today is under "Branding"
 
       - Done by a lab in Benevento, not named on the site. No panel test and no polyphenols yet. These can't be borrowed from other producers: the panel test is what makes the oil legally *extravergine*, and a polyphenol claim needs the farm's own value. Until then: no polyphenol claim.
       - Whether the values appear on the site is a brand step 1 decision (see "Branding", positioning hint): the saffron's values never do.
-    - They say chefs choose the saffron. Not used as a claim on the site (no names can back it, D-027): chefs are addressed directly on *Per ristoranti e negozi*.
+    - They say chefs choose the saffron. Not used as a claim on the site (no names can back it): chefs are addressed directly on *Per ristoranti e negozi*.
   - **What makes them different:**
     - Lab-tested quality (a lab grade, not just "artisanal" claims), for the saffron today.
     - A specific, photogenic place.
@@ -119,7 +119,7 @@ Describes the company as it should become. What exists today is under "Branding"
     - *Segnaposto e bomboniere* for ceremonies (weddings, christenings, communions): saffron place cards and favours. A custom order, always through the request form. ("Bomboniere" is the word people search for.) Saffron only: no oil favours.
     - Corporate gifts (*regali aziendali*), mainly at Christmas: on request, through the same form. A saffron and oil gift box is planned.
     - For ceremonies and corporate gifts: no product page with prices or options. The price is quoted by quantity.
-    - Corporate gifts get a short *Regali aziendali* page in v1, same template as *Segnaposto e bomboniere*, with the form preselected on *Regalo aziendale* (D-023).
+    - Corporate gifts get a short *Regali aziendali* page in v1, same template as *Segnaposto e bomboniere*, with the form preselected on *Regalo aziendale*.
   - Price range, saffron:
     - Current prices: 0.25 g €8 (€32/g), 0.5 g €12 (€24/g), 1 g €24 (€24/g).
     - New prices (1 g capped at €26): 0.25 g **€8** (€32/g), 0.5 g **€14** (€28/g), 1 g **€26** (€26/g), 3 g **€72** (€24/g).
@@ -149,7 +149,7 @@ Describes the company as it should become. What exists today is under "Branding"
     - Each variant has its own photo (the 3 g uses the 1 g photo for now) and its own URL (`?variant=`).
   - **Oil: 2 products with 4 variants each**, as for the saffron: *Olio Serra* and *Olio Ciri*, each with its own page (story, tasting notes, pairings) and the four formats as variants, each with its own photo and URL (`?variant=`).
   - ***Segnaposto e bomboniere*:** a separate page with the request form embedded, *Evento* preselected; never a product with a price.
-  - Collections: *Zafferano*, *Olio*. The *Zafferano* page shows one card per format (four cards, each linking to `?variant=`), so the formats can be compared at once (D-022). The *Olio* page shows the two oils side by side; one card per oil or one per format (eight cards) is decided in design. *Idee regalo* is a content page (v1.1, see Content), not a collection, unless gift boxes are added later. *Ricette* is content, not a collection.
+  - Collections: *Zafferano*, *Olio*. The *Zafferano* page shows one card per format (four cards, each linking to `?variant=`), so the formats can be compared at once. The *Olio* page shows the two oils side by side; one card per oil or one per format (eight cards) is decided in design. *Idee regalo* is a content page (v1.1, see Content), not a collection, unless gift boxes are added later. *Ricette* is content, not a collection.
   - Variant types: saffron weight: 0.25 g, 0.5 g, 1 g, 3 g; oil format: 0.25 l bottle, 0.5 l bottle, 1 l bottle, 5 l stainless-steel tin (the same for both oils).
   - Larger quantities on request (the current site has a note pointing to the form).
   - Special cases:
@@ -197,7 +197,7 @@ Describes the company as it should become. What exists today is under "Branding"
     - Companies buying Christmas gifts.
     - Locals and visitors to the Sannio.
   - Traffic sources and devices: likely mostly mobile, from Instagram and Facebook (both linked in the footer), word of mouth and local events.
-  - **Tracking** (D-030): GA4 through the Google & YouTube app, Meta pixel through the Facebook & Instagram app, and one custom pixel that sends a Lead event on request-form submission (`form_submitted`), with Marketing and Analytics consent required. Shopify's native cookie banner stays; its texts name analytics and marketing cookies. Launch gate: in the preview, after *Rifiuta*, nothing is sent; if the Google app still fires, GA4 moves to a custom pixel with Google Consent Mode set by hand.
+  - **Tracking:** GA4 through the Google & YouTube app, Meta pixel through the Facebook & Instagram app, and one custom pixel that sends a Lead event on request-form submission (`form_submitted`), with Marketing and Analytics consent required. Shopify's native cookie banner stays; its texts name analytics and marketing cookies. Launch gate: in the preview, after *Rifiuta*, nothing is sent; if the Google app still fires, GA4 moves to a custom pixel with Google Consent Mode set by hand.
 - **Brand personality** (the farm's, for every line): rooted, genuine, warm, precise, unhurried.
 - **Reference brands:** none.
 - **What to avoid:**
@@ -241,7 +241,7 @@ Describes the company as it should become. What exists today is under "Branding"
       - the olive harvest and the mill;
       - oil product shots: both oils, all four formats;
       - gift packaging, *segnaposto e bomboniere*.
-    - Design doesn't wait for them (D-031): existing photos, plus placeholders at the real aspect ratios for missing shots. The Imagery artboard carries a shot list (subject, ratio, light, crop) for the client's photographer.
+    - Design doesn't wait for them: existing photos, plus placeholders at the real aspect ratios for missing shots. The Imagery artboard carries a shot list (subject, ratio, light, crop) for the client's photographer.
     - Originals: in `dev/resources/media/foto/`.
     - **Product photos:** the jar shots in `dev/resources/media/vasetti/` (front of the 0.25 g, 0.5 g and 1 g jars, plus a top view) are the official saffron photos until the rebrand changes the labels: then the jars are shot again. The 3 g variant uses the 1 g photo (`vasetto-1-fronte.jpg`) for now. They are on a wood-effect background, not on a neutral or cut-out one.
   - **Packaging today:**
@@ -273,8 +273,8 @@ Describes the company as it should become. What exists today is under "Branding"
       - **captions on the gallery** (the current *Qualche scatto rubato alla natura*): one line per photo saying where, when and what it shows;
       - a *Per ristoranti e negozi* page;
       - a *Segnaposto e bomboniere* page;
-      - a *Regali aziendali* page (D-023).
-    - **Navigation** (D-024, to revise after the brand phase: it has no place for the oil yet):
+      - a *Regali aziendali* page.
+    - **Navigation** (to revise after the brand phase: it has no place for the oil yet):
       - main menu: *Zafferano* (collection) · *La nostra storia* (*Dal fiore al vasetto*, *Qualità*, *Il territorio*, *Chi siamo*) · *Regali* (*Segnaposto e bomboniere*, *Regali aziendali*) · *Per ristoranti e negozi* · *Contatti*;
       - footer: also *FAQ*, *Come si usa* and the legal pages;
       - contact always in the header and the footer.
@@ -310,7 +310,7 @@ Describes the company as it should become. What exists today is under "Branding"
       - Check that the carrier's rules and weight bands suit oil in glass.
     - **Packing:** the jar is glass. Use a small, padded, branded box, sized to fit one to three jars. Oil: a cardboard shipping box made for bottles, up to 6; branding it is part of the brand deliverables.
     - **Free-shipping threshold:** €30 (e.g. a 1 g jar plus a 0.25 g jar). Competitors set it between €15 and €30. To review with the oil: heavier parcels cost more to ship.
-  - **B2B.** Italian business customers need e-invoices through SDI (D-018):
+  - **B2B.** Italian business customers need e-invoices through SDI:
     - online checkout is for consumers only, with Shopify's native *Codice Fiscale* and *PEC* fields;
     - every business order (restaurants, shops, corporate gifts) goes through the request form;
     - invoice data (P.IVA, SDI code or PEC) is collected by email when the quote is confirmed, not on the form;
@@ -345,7 +345,6 @@ A rebranding: the farm sold one product under a product name, *Zafferano del Tab
     - There is also a circular badge version: the crocus inside the ring text "ZAFFERANO DEL TABURNO".
     - Where it appears: jar label, card tag, site header, social avatars.
     - Source files: `dev/resources/media/logo/`.
-    - Design decision D-025 kept these files unchanged. The rebrand supersedes it: add the Decision log entry at brand step 0.
   - **Palette** (sampled by eye from screenshots, approximate):
     - cream / butter yellow, header band: ~#FDEFC9
     - crimson / wine red, headings and buttons: ~#A62B3A
@@ -365,7 +364,7 @@ A rebranding: the farm sold one product under a product name, *Zafferano del Tab
     - the equity of `zafferanodeltaburno.it` and of the social profiles (redirects, renamed handles, not new empty accounts);
     - the facts-first story: place, dawn harvest, lab grade.
   - **Must go:** the brush-script headings; *oro rosso* and the lyrical copy; the wavy dividers, blob masks and the cream band; "DEL TABURNO" too small to read.
-- **Positioning hint for brand step 1: proof, not adjectives.** From the first design step 1 run (2026-12-11, D-047), which proposed it for the saffron site: the strongest differentiator is a lab grade, so the proof becomes the brand. Figures explain the price: about 150 flowers and about 30 minutes of hand work per gram, 3–4 weeks of harvest. Brand step 1 checks whether it holds for the whole farm: it does only if the oil has its own proof (analysis, time from olive to mill, cultivars). It already has: a named grove for each oil, *Serra*'s altitude (about 500 m, under Monte Taburno), a Sannio cultivar (Ortice), same-day milling, and a chemical analysis well inside the extra virgin limits. Open: publishing the oil's values (they change every harvest, so they tie the page to the harvest year). The visual ideas of that run (datasheet grid, mono labels, highlighter signal) were design output for a saffron-only site: they are not inputs for the brand phase. Risk already seen: clinical for gift buyers and ceremonies.
+- **Positioning hint for brand step 1: proof, not adjectives.** The strongest differentiator is a lab grade, so the proof becomes the brand. Figures explain the price: about 150 flowers and about 30 minutes of hand work per gram, 3–4 weeks of harvest. Brand step 1 checks whether it holds for the whole farm: it does only if the oil has its own proof (analysis, time from olive to mill, cultivars). It already has: a named grove for each oil, *Serra*'s altitude (about 500 m, under Monte Taburno), a Sannio cultivar (Ortice), same-day milling, and a chemical analysis well inside the extra virgin limits. Open: publishing the oil's values (they change every harvest, so they tie the page to the harvest year). Risk: clinical for gift buyers and ceremonies.
 - **Competitors** (use them to differ from, not to copy):
   - **Saffron** (sites analysed in December 2026):
     - **Closest competitor:** Zafferano del Matese, Sassinoro (BN), https://zafferanodelmatese.com

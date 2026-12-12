@@ -7,12 +7,6 @@ Before you start:
 2. `.claude/CLAUDE.md` says "Current phase: BRAND" and imports `@../dev/docs/brand-workflow.md` (see the comment under those lines).
 3. Run the steps in order, one per session (see "Sessions" in `.claude/CLAUDE.md`). Each step has its own branch, e.g. `brand-2-naming` (see "Git" in `.claude/CLAUDE.md`).
 
-**A project already in design** (design steps done, maybe a design canvas) can still add a brand phase, e.g. when the company changes business mid-project:
-1. Create the branch of brand step 0 from `main` (see "Git" in `.claude/CLAUDE.md`). Everything below happens on it, instead of on `main` as in "Before you start".
-2. Fill the "Branding" field and section in dev/BRIEF.md. Switch `.claude/CLAUDE.md` to the brand phase (see the comment under the phase lines). In dev/STATE.md, set "Phase" to brand, "Branding" to the mode, and "Next" to brand step 0. Fill the "Brand steps" table, and set design steps 0b and 1, and any later design step already done, back to ☐: they are redone after the brand.
-3. Commit, and start a new session, so the brand workflow loads. Keep the Decision log as it is: a brand decision that changes an earlier one supersedes it with a new entry.
-4. The design canvas, if it exists, stays: design step 1 edits it instead of creating a new one (see its brand variant in `dev/docs/design-prompts.md`).
-
 How it flows: strategy and architecture → names → voice → look. Each step builds on the decisions of the one before, so don't change their order. The brand is the company's: the storefront is one of its touchpoints.
 
 ---
@@ -92,7 +86,7 @@ Review the brand canvas, dev/brand/identity.md and dev/brand/logo/ against dev/d
 When the brand identity is approved, and any paid typeface license is bought:
 
 ```
-Freeze the brand as v1.0. Check that the brand canvas matches dev/brand/identity.md and dev/brand/logo/; if anything disagrees, list the conflicts and wait. Then update dev/BRIEF.md so the design phase starts from the new brand: "Brand name" and the canvas titles, "Who they are" and "Brand personality" from the strategy, and "Existing assets" pointing to dev/brand/identity.md, dev/brand/logo/ and the brand canvas. In dev/STATE.md: set "Phase" to design, "Brand version" to "v1.0 — approved [today's date]", mark the handoff done, and set "Next" to the first design step still to do: 0a in a new project, 0b in a project that was already in design (the brief has changed). Add a Decision log entry for the freeze. Finally, in .claude/CLAUDE.md, switch the current phase to DESIGN and the import to @../dev/docs/design-workflow.md. Don't touch the canvas.
+Freeze the brand as v1.0. Check that the brand canvas matches dev/brand/identity.md and dev/brand/logo/; if anything disagrees, list the conflicts and wait. Then update dev/BRIEF.md so the design phase starts from the new brand: "Brand name" and the canvas titles, "Who they are" and "Brand personality" from the strategy, and "Existing assets" pointing to dev/brand/identity.md, dev/brand/logo/ and the brand canvas. In dev/STATE.md: set "Phase" to design, "Brand version" to "v1.0 — approved [today's date]", mark the handoff done, and set "Next" to design step 0a. Add a Decision log entry for the freeze. Finally, in .claude/CLAUDE.md, switch the current phase to DESIGN and the import to @../dev/docs/design-workflow.md. Don't touch the canvas.
 ```
 
 The brand is complete on its own at this point: labels, signage and the other applications can go to a printer or a designer from `dev/brand/` and the brand canvas. For the storefront, start a new session, so the design workflow loads, and continue with `dev/docs/design-prompts.md`. Design step 1 uses its brand variant: it creates the design canvas from the brand identity instead of exploring directions.
