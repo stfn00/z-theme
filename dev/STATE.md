@@ -15,11 +15,11 @@ The only file read at every session start, so keep it short. Update it in place 
 - **Canvas files:** — (path of the canvas's `project/` folder in the working tree)
 - **Chosen visual direction:** — (entry number, after design step 1; with a brand phase, derived from the identity direction)
 - **Tokens:** `dev/design/tokens.json` (from design step 2), validated by `dev/scripts/validate-tokens.mjs`
-- **Open decisions:** D-018 (trademark lawyer), D-019 (native English check of top 3 names), D-020 (biscuit partner), D-021 (jar and vial dimensions, needed by brand step 4). None blocks brand steps 1–2.
+- **Open decisions:** D-031 (urgent: `zafferanodeltaburno.it` doesn't resolve; client to check registrar and hosting), D-018 (trademark lawyer), D-019 (native English check of top 3 names), D-020 (biscuit partner), D-021 (jar and vial dimensions, needed by brand step 4), D-032 (price checks, non-blocking). None blocks brand step 2.
 
 ## Next
 
-- Brand step 1 · Audit, strategy and architecture (branch `brand-1-strategy`).
+- Brand step 2 · Naming (branch `brand-2-naming`): the company name only; the architecture (dev/brand/identity.md) needs no other new names.
 
 ## Brand steps
 
@@ -28,7 +28,7 @@ Only with a brand phase; otherwise delete this table. Mark a step ☑ when done;
 | Step | Status |
 |---|---|
 | 0 · Brief stress test | ☑ |
-| 1 · Audit, strategy and architecture | ☐ |
+| 1 · Audit, strategy and architecture | ☑ |
 | 2 · Naming | ☐ |
 | 3 · Verbal identity | ☐ |
 | 4 · Identity directions | ☐ |
