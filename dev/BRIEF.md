@@ -74,8 +74,11 @@ Describes the company as it should become. What exists today is under "Branding"
 
 - **Who they are:**
   - **Family and history:**
-    - Azienda Agricola Iachetta, a family farm in Montesarchio (BN), with more than 40 years of farming behind it.
-    - Saffron since 2020, sold as *Zafferano del Taburno*. Olive oil from the farm's own olive trees is the new line: the 2026 harvest is the first one analysed.
+    - Azienda Agricola Iachetta, a family farm in Montesarchio (BN). The land comes from two families, the father's and the mother's, and has been farmed by them for generations: tobacco, sold to processing plants, and olives. Vegetables were grown only for the family's own table: they are not part of the story.
+    - The olive groves were planted by the grandfather: *Serra*'s more than 50 years ago (*oltre 50 anni*), *Ciri*'s more than 40 (*oltre 40 anni*). No founding year and no other year is named; never "40 anni di agricoltura".
+    - For decades the oil was made for the family's own use. The 2026 harvest is the first bottled, analysed and sold under the farm's name: the oil is new as a product, not as a craft.
+    - Saffron since 2020, sold as *Zafferano del Taburno*.
+    - **No people:** no family member appears on any touchpoint (website, social, email, labels, price sheet): no faces, names or portraits. Anonymous hands at work are allowed. The family speaks as a collective voice (*noi*, *la nostra famiglia*), and its generations are told through the land.
     - The brand is the farm's: saffron and oil are its lines, and more products may follow.
   - **Place:**
     - Fields at the foot of Monte Taburno, among old olive trees.
@@ -88,8 +91,8 @@ Describes the company as it should become. What exists today is under "Branding"
     - Sold only as whole stigmas (*stimmi interi*), never powder.
   - **Method, oil:**
     - Two groves, two oils, each with its own cultivars or blend:
-      - ***Olio Serra***: a grove of about 220 trees at about 500 m above sea level, under Monte Taburno. Leccino, Frantoio and Ortice (a Sannio cultivar), with a few Melella and Racioppella trees. Picked in early November.
-      - ***Olio Ciri***: small groves, about 110 trees, in the Cirignano hamlet. A blend of Leccino and Frantoio. Picked in early October.
+      - ***Olio Serra***: a grove of about 220 trees, planted more than 50 years ago, at about 500 m above sea level, under Monte Taburno. Leccino, Frantoio and Ortice (a Sannio cultivar), with a few Melella and Racioppella trees. Picked in early November.
+      - ***Olio Ciri***: small groves, about 110 trees, planted more than 40 years ago, in the Cirignano hamlet. A blend of Leccino and Frantoio. Picked in early October.
     - Picked with hand-held shakers (*abbacchiatori*).
     - Milled the same day at an outside mill, Olearia Russo in Montesarchio. Cold extracted.
     - Stored in stainless-steel tanks.
@@ -110,7 +113,7 @@ Describes the company as it should become. What exists today is under "Branding"
   - **What makes them different:**
     - Lab-tested quality (a lab grade, not just "artisanal" claims), for the saffron today.
     - A specific, photogenic place.
-    - A real farming family.
+    - A real farming family, told as a collective voice and through the land's history, never through individuals (see "No people").
     - Very small, traceable production.
 - **Product category and price range:**
   - Product types:
@@ -198,7 +201,7 @@ Describes the company as it should become. What exists today is under "Branding"
     - Locals and visitors to the Sannio.
   - Traffic sources and devices: likely mostly mobile, from Instagram and Facebook (both linked in the footer), word of mouth and local events.
   - **Tracking:** GA4 through the Google & YouTube app, Meta pixel through the Facebook & Instagram app, and one custom pixel that sends a Lead event on request-form submission (`form_submitted`), with Marketing and Analytics consent required. Shopify's native cookie banner stays; its texts name analytics and marketing cookies. Launch gate: in the preview, after *Rifiuta*, nothing is sent; if the Google app still fires, GA4 moves to a custom pixel with Google Consent Mode set by hand.
-- **Brand personality** (the farm's, for every line): rooted, genuine, warm, precise, unhurried.
+- **Brand personality** (the farm's, for every line): rooted, genuine, warm, precise, unhurried. A starting point: brand step 1 may sharpen or revise it, and logs any change.
 - **Reference brands:** none.
 - **What to avoid:**
   - Saffron category clichés:
@@ -206,7 +209,7 @@ Describes the company as it should become. What exists today is under "Branding"
     - gold foil, faux-luxury black-and-gold;
     - "exotic" Middle-Eastern motifs;
     - stock risotto shots.
-  - Oil category clichés (to confirm with the client): *oro verde*, the twin of *oro rosso*; olive branches and amphorae as decoration; faux-antique rustic labels; bread-dipping stock shots.
+  - Oil category clichés (confirmed by the client): *oro verde*, the twin of *oro rosso*; olive branches and amphorae as decoration; faux-antique rustic labels; bread-dipping stock shots. Real olive trees in photography are fine: the place is the point.
   - Generic Italian clichés: tricolore flags, checked tablecloths, burlap-and-twine kitsch.
     - The tricolore ribbon stays on the physical saffron jar for registration/licence reasons. It is not a motif for the brand, the website or the design system.
   - Generic copy that could belong to any producer: *opera d'arte culinaria*, *sapore ineguagliabile*, *un tocco di magia*. Replace it with concrete facts: place, dawn harvest, same-day drying, lab grade, time from olive to mill.
@@ -222,8 +225,8 @@ Describes the company as it should become. What exists today is under "Branding"
     - `media/foto/old/`: original photos from the current site;
     - `media/foto/new/`: new photos;
     - `media/logo/`: `logo.svg` and the circular stamp versions;
-    - `media/vasetti/`: front shots of the 0.25 g, 0.5 g and 1 g jars, plus a top view;
-    - `media/website-design/`: screenshots of the current site.
+    - `media/vasetti/`: front shots of the 0.25 g, 0.5 g and 1 g jars, plus a top view.
+    - No screenshots of the current site are kept: brand step 1 audits the current brand from the live `zafferanodeltaburno.it` and the logo files.
   - **Photography** (own, mostly smartphone, natural light; usable with editing):
     - **Direction:** hero images show the place (the castle, olive trees, the Taburno ridge at dawn), which no competitor has. The olive trees already appear in the saffron photos: they become a subject of their own. Flowers and baskets are supporting images, not the opening ones.
     - **Strong:**
@@ -236,7 +239,7 @@ Describes the company as it should become. What exists today is under "Branding"
       - risotto on a black background.
     - **Needed:**
       - scale shots (jar in hand);
-      - people at harvest (saffron and olives);
+      - hands at harvest (saffron and olives): anonymous hands only, no faces (see "No people");
       - the drying step;
       - the olive harvest and the mill;
       - oil product shots: both oils, all four formats;
@@ -255,7 +258,7 @@ Describes the company as it should become. What exists today is under "Branding"
     - No recipes or blog posts exist; the old menu items were empty.
     - v1:
       - the how-to-use guide on the saffron product page;
-      - a short *Chi siamo* page, about the farm and the family;
+      - a short *Chi siamo* page, about the farm and the family, told as a collective, with no individuals (see "No people");
       - a ***Dal fiore al vasetto* page**: the saffron's year in the field told as a calendar (corms in the ground, flowering, dawn harvest, *mondatura*, drying), with no year named.
         - Use numbers, which explain the price better than adjectives. Reference figures, always written as approximate (*circa*):
           - **about 150 flowers per gram**, i.e. about 450 stigmas (the figure in UNIMONT's good-practice guide; other sources give 120–200);
@@ -297,7 +300,7 @@ Describes the company as it should become. What exists today is under "Branding"
     - In commerce mode the product page must show the mandatory information before purchase.
   - **Claims.**
     - Remove the medicinal claim on the current product page (*proprietà … medicinali*). Health claims not authorised under EU Reg. 1924/2006 are not allowed: the oil polyphenol claim is allowed only under its exact conditions (labelling advisor).
-    - *Senza prodotti chimici / metodi naturali* is fine. Don't say *biologico* / organic without certification.
+    - *Senza prodotti chimici / metodi naturali* is fine for the saffron only. No company-level claim, tagline or value implies natural, chemical-free or organic farming: the olive trees are treated. Don't say *biologico* / organic without certification.
     - Show *Categoria I* only while it is backed by a current analysis. The analysis is kept on file, not published.
   - **Privacy.** The request form needs the GDPR consent checkbox (already present) and a link to the privacy policy.
   - **Shipping** (commerce mode):
@@ -324,9 +327,10 @@ Describes the company as it should become. What exists today is under "Branding"
 A rebranding: the farm sold one product under a product name, *Zafferano del Taburno*, and now becomes a farm brand with olive oil and, later, more products. The brand is the farm's: the storefront is one of its touchpoints.
 
 - **The company:**
-  - Azienda Agricola Iachetta, Montesarchio (BN), Italy: a family farm with more than 40 years of farming. Saffron since 2020; olive trees already in the fields.
+  - Azienda Agricola Iachetta, Montesarchio (BN), Italy: a family farm on land farmed by two families for generations (tobacco, olives). Olive groves over 50 years old (*Serra*) and over 40 (*Ciri*); oil made for the family until the 2026 harvest, the first sold under the farm's name. Saffron since 2020. See "Family and history".
   - **Why now:** the olive oil goes on sale (each season: *Ciri* from early November, *Serra* from late November), and *Zafferano del Taburno* can't carry it. The website and the labels are being redone anyway.
   - Certifications: none, and none planned (no organic, no PDO).
+  - **Timeline:** the brand is frozen (v1.0) by the end of February 2027. The first new labels are the saffron jars of the harvest that goes on sale in March/April 2027; the oil labels change from the 2027 harvest (October 2027). The 2026 oil sells out with the labels it has. The storefront launches only with the new brand, never before.
 - **Business goals:**
   - launch the olive oil (2026 harvest);
   - start online sales in 2027 (the commerce switch);
@@ -336,9 +340,11 @@ A rebranding: the farm sold one product under a product name, *Zafferano del Tab
   - **Current:** saffron in whole stigmas (4 formats); *segnaposto e bomboniere*; corporate gifts. Consumers and trade.
   - **Planned:**
     - extra virgin olive oil: *Olio Serra* and *Olio Ciri*, each in 0.25 / 0.5 / 1 l bottles and a 5 l tin; on sale each November; every format for consumers and trade;
-    - saffron biscuits (like *cantucci*), made with a pastry workshop as partner; end of 2027.
+    - saffron biscuits (like *cantucci*), made with a pastry workshop as partner; end of 2027. A line of the farm brand, co-branded with the partner (not chosen yet), which appears on the label as producer (food business operator). The farm's saffron is the proof.
     - a saffron and oil gift box.
-- **Touchpoints:** saffron jar label and card tag; oil bottle and tin labels; shipping box; storefront; Instagram and Facebook; email; farm signage; local events and markets; restaurants and shops that resell; the *Per ristoranti e negozi* price sheet; stationery; workwear; gift box.
+  - **Stretch** (what the company name and the architecture must fit): food from the farm's own crops; products made from them with partners (biscuits; possibly liqueur and honey); non-food products (e.g. cosmetics) are not ruled out. Excluded: hosting visitors (tours, field visits).
+  - Activities: *segnaposto e bomboniere* (saffron in small vials) and corporate gifts are services on request, with no names of their own.
+- **Touchpoints:** saffron jar label and card tag; favour vial tag (*segnaposto e bomboniere*); oil bottle and tin labels; shipping box; storefront; Instagram and Facebook; email; farm signage; local events and markets; restaurants and shops that resell; the *Per ristoranti e negozi* price sheet; stationery; workwear; gift box.
 - **Current brand:** *Zafferano del Taburno*, the saffron's brand, also used as the farm's public name (site, social, domain, email). No brand for the farm itself.
   - **Logo:**
     - Lilac crocus with three red stigmas, next to "Zafferano" in a red handwritten script, with "DEL TABURNO" in very small caps.
@@ -359,11 +365,11 @@ A rebranding: the farm sold one product under a product name, *Zafferano del Tab
   - **Layout motifs:** wavy section dividers; blob-shaped image masks; centred split navigation around the logo. (The menu also has a broken placeholder item, *emptyo*.)
   - **Voice:** generic and lyrical (*oro rosso*, *opera d'arte culinaria*), with a medicinal claim to remove (see legal).
   - **Must stay:**
-    - the crocus mark, at least for the saffron line (whether it also marks the farm is decided at brand step 1);
-    - the recognition of *Zafferano del Taburno* by current customers: the name survives at least as the saffron line, or as an endorsement during the transition (brand step 1);
+    - the crocus mark, at least for the saffron line (whether it also marks the farm is decided at brand step 1): its idea, a crocus with three red stigmas, still recognisable but redrawn. Not the current drawing, not lilac as a protected colour (colour is a brand step 4 decision). The circular badge is optional: it may come back if a direction needs it;
+    - the recognition of *Zafferano del Taburno* by current customers: the name survives at least as the saffron line, or as an endorsement during the transition (brand step 1). It is **not a registered trademark**, and the customer base is modest and mostly local: an endorsement on the jar for one or two seasons, with the farm brand clearly present, is enough. It gets the same preliminary checks as *Serra* and *Ciri* at brand step 2, plus the "Taburno" flag (see Naming constraints);
     - the equity of `zafferanodeltaburno.it` and of the social profiles (redirects, renamed handles, not new empty accounts);
     - the facts-first story: place, dawn harvest, lab grade.
-  - **Must go:** the brush-script headings; *oro rosso* and the lyrical copy; the wavy dividers, blob masks and the cream band; "DEL TABURNO" too small to read.
+  - **Must go:** the brush-script headings and the red script "Zafferano" wordmark; *oro rosso* and the lyrical copy; the wavy dividers, blob masks and the cream band; "DEL TABURNO" too small to read.
 - **Positioning hint for brand step 1: proof, not adjectives.** The strongest differentiator is a lab grade, so the proof becomes the brand. Figures explain the price: about 150 flowers and about 30 minutes of hand work per gram, 3–4 weeks of harvest. Brand step 1 checks whether it holds for the whole farm: it does only if the oil has its own proof (analysis, time from olive to mill, cultivars). It already has: a named grove for each oil, *Serra*'s altitude (about 500 m, under Monte Taburno), a Sannio cultivar (Ortice), same-day milling, and a chemical analysis well inside the extra virgin limits. Open: publishing the oil's values (they change every harvest, so they tie the page to the harvest year). Risk: clinical for gift buyers and ceremonies.
 - **Competitors** (use them to differ from, not to copy):
   - **Saffron** (sites analysed in December 2026):
@@ -415,21 +421,24 @@ A rebranding: the farm sold one product under a product name, *Zafferano del Tab
       - It has a registered territorial trademark, a production specification and a control system.
   - **Olive oil:** researched at brand step 1: small producers in the Sannio and the Valle Caudina first, then Campania; also family farms that sell several products (oil, wine, preserves) under one name.
 - **Naming constraints** (the company name; line names if the architecture needs them):
-  - **Name types:** family name (*Iachetta*), place (Taburno, Montesarchio, *la Dormiente*, Valle Caudina), Latin or dialect root, evocative. Excluded: names with "zafferano" or "olio" in them (the company outgrows both). Invented names are welcome too, a few, alongside the others.
-  - **Portfolio:** the name must fit saffron, oil and biscuits made with a partner (co-branded).
+  - **Shape:** a single word, no spaces (a hard rule).
+  - **Name types:** Latin leads: at least 2 of the 3–4 territories are Latin (Latin words, compounds, Latin roots; e.g. the land and the work, light and dawn, the place in its Latin forms). Prefer rare Latin words, compounds and coinages on Latin roots over dictionary-common ones (*Terra*, *Aurora*, *Lux*, *Ager*…), which are often registered in food classes and weak as marks: a common word reaches the shortlist only if the class 29/30 checks come back clean. The other territories still give single words: place (Taburno, Montesarchio, *la Dormiente*, Valle Caudina, and Latin forms such as *Caudium*, *Taburnus*), dialect root, evocative Italian, invented with a Latin feel.
+  - **Excluded:** the family name (*Iachetta*), on its own or in a compound; names with "zafferano" or "olio" in them (the company outgrows both); food-only words (taste, kitchen), since non-food lines are possible.
+  - **Portfolio:** the name must fit saffron, oil and biscuits made with a partner (co-branded), and the stretch in "Portfolio" above (liqueur, honey, non-food).
   - **Product names already chosen:** the oils are *Serra* and *Ciri*. Brand step 2 doesn't rename them, but runs the same preliminary checks on them (trademarks in class 29, other oils with the same name), and the company name must sit well next to them (e.g. "<company> · Olio Serra").
   - **Languages:** Italian and English; easy to say and spell for English speakers.
-  - **Place names and protected designations:** "Taburno" is in the protected wine name *Aglianico del Taburno* (DOCG), and the Sannio has protected designations for wine and possibly for oil (sources disagree on whether the *Sannio Caudino Telesino* oil is a PDO and on its area). A place name can still work, but brand step 2 flags it for the trademark lawyer.
-  - **Domains:** `.it` and `.com`.
-  - **Trademark classes** (to confirm with the lawyer): 29 (olive oil), 30 (saffron, biscuits); 35 if trade sales need it.
+  - **Place names and protected designations:** "Taburno" is in the protected wine name *Aglianico del Taburno* (DOCG), and the Sannio has protected designations for wine and possibly for oil (sources disagree on whether the *Sannio Caudino Telesino* oil is a PDO and on its area). A place name can still work, but brand step 2 flags it for the trademark lawyer. Latin place names are allowed under the same flag (*Caudium*: "Caudino" is in the *Sannio Caudino Telesino* oil name); none enters the top 3 without its flag visible.
+  - **Domains:** `.it` free is required; `.com` is a strong plus, not a kill criterion.
+  - **Trademark classes** (to confirm with the lawyer): 29 (olive oil), 30 (saffron, biscuits, honey); 35 if trade sales need it. **Filing:** Italian (UIBM), classes 29 and 30, before any new label is printed; other classes when a product exists. **Naming checks** conflicts in classes 3 (cosmetics), 29, 30 and 33 (liqueur): a conflict in any of them removes the name. Class 31 (corms, plants) is not checked. No lawyer chosen yet.
   - **Territories:** Italy; no export planned. An EU filing only if the lawyer advises it.
-  - **Social:** Instagram and Facebook; the current *Zafferano del Taburno* handles are renamed or kept for the line (brand step 1).
+  - **Social:** Instagram and Facebook; the current *Zafferano del Taburno* handles are renamed or kept for the line (brand step 1). A handle may take a suffix (e.g. `<name>.farm`, `<name>_sannio`) if the exact one is taken.
 - **Identity constraints:**
-  - **Smallest application:** the label on the 0.25 g hexagonal jar. The circular badge already works there today.
+  - **Smallest application:** the tag on the favour vials (*segnaposto e bomboniere*), smaller than the 0.25 g jar label. Dimensions not measured yet: brand step 4 uses placeholders and marks them as such.
+  - **Saffron jars:** the hexagonal glass jar stays (0.25, 0.5 and 1 g: one shape, three sizes); the 3 g uses a larger four-sided (square) jar, so the label system covers two jar shapes. The lid colour changes only if the supplier offers alternatives. The card tag stays as a format, carries the QR code to *Come si usa*, and takes the new identity's colours. Jar dimensions: placeholders until measured.
   - **Other applications:** saffron jar label and card tag (with QR), oil labels for two oils on three bottle sizes (0.25 / 0.5 / 1 l) and on the 5 l stainless-steel tin. Bottles: glass with an adhesive label. Tin: screen print on the steel plus an adhesive label (assumed: the screen print is shared by both oils, the label says which oil and carries the legal information). Bottle: tall, dark-green glass (placeholder model: see Packaging today; labels from a local digital printer, to choose). Also: shipping box, farm sign, social avatars, storefront header, favicon.
   - **Print techniques:** not decided yet. The identity must work in digital print and in one colour; the tin is screen-printed.
   - **Typeface budget:** free fonts preferred; a paid licence only if inexpensive.
   - The tricolore ribbon stays on the saffron jar; it is not part of the identity.
-- **Deliverables in scope:** logo system (farm logo, saffron and oil lockups); saffron jar label and card tag; label system for the two oils (*Serra* and *Ciri* told apart at a glance, same family) on the three bottles and the 5 l tin; shipping box; *Per ristoranti e negozi* price sheet; social templates; farm sign; stationery; workwear; the saffron and oil gift box.
+- **Deliverables in scope:** logo system (farm logo, saffron and oil lockups); saffron jar label (hexagonal and square jars) and card tag; favour vial tag, also usable as a place card; label system for the two oils (*Serra* and *Ciri* told apart at a glance, same family) on the three bottles and the 5 l tin; shipping box; *Per ristoranti e negozi* price sheet; social templates; email header; market stall banner; farm sign; stationery; workwear; the saffron and oil gift box. Out of scope: reseller shelf material, vehicle livery.
   - **Mandatory label information:** saffron, EU Reg. 1169/2011 (see legal); oil, EU Reg. 1169/2011 plus Delegated Reg. (EU) 2022/2104. The producer and the labelling advisor check the final labels.
-- **Approval:** the family's son, who runs the project, signs off strategy, names and identity.
+- **Approval:** the family's son, who runs the project, signs off strategy, names and identity. The parents see the top 3 names and the chosen identity direction before the final sign-off.
