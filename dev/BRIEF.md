@@ -119,7 +119,7 @@ Describes the company as it should become. What exists today is under "Branding"
   - Product types:
     - *Zafferano in stimmi* in small glass jars. The 1 g jar is the saffron's hero product. The 3 g jar is the large format for restaurants and frequent cooks.
     - *Olio extravergine di oliva* (the chemical analysis fits the category; the panel test, still to do, confirms it), in two oils: ***Olio Serra*** and ***Olio Ciri***. Both come in a 0.25 l, 0.5 l and 1 l bottle and a 5 l stainless-steel tin. The names are the bottle names: each oil comes from its own grove, so cultivars and blend differ too (see Method, oil). **Hero product:** *Olio Serra* 1 l. Tasting: both fruity and pungent; *Ciri* is more bitter.
-    - *Segnaposto e bomboniere* for ceremonies (weddings, christenings, communions): saffron place cards and favours. A custom order, always through the request form. ("Bomboniere" is the word people search for.) Saffron only: no oil favours.
+    - *Segnaposto e bomboniere* for ceremonies (weddings, christenings, communions): saffron place cards and favours (saffron in small vials, with a tag that also works as a place card). A custom order, always through the request form. ("Bomboniere" is the word people search for.) Saffron only: no oil favours.
     - Corporate gifts (*regali aziendali*), mainly at Christmas: on request, through the same form. A saffron and oil gift box is planned.
     - For ceremonies and corporate gifts: no product page with prices or options. The price is quoted by quantity.
     - Corporate gifts get a short *Regali aziendali* page in v1, same template as *Segnaposto e bomboniere*, with the form preselected on *Regalo aziendale*.
