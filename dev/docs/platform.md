@@ -2,7 +2,7 @@
 
 Shopify constraints and platform decisions: what we use from Shopify, the browser or a library instead of building it. Platform decisions are numbered P1, P2…; Decision log entries are D-001, D-002….
 
-**Status:** Approved on 2026-12-10 (design step 0a; Decision log D-001 to D-014).
+**Status:** proposed defaults from the kit, last verified 2026-12. Re-verify and approve them in design step 0a, then replace this line with "Approved on YYYY-MM-DD".
 
 Any new runtime library or app needs an entry here before it's used.
 
@@ -20,64 +20,37 @@ Build from scratch only what *is* the design: the UI of atoms, molecules and org
 
 ## Shopify constraints
 
-> Verified on 2026-12-10 for the plan in dev/BRIEF.md, against shopify.dev (through the Shopify AI Toolkit) and help.shopify.com. Statements marked *not stated* were not found in the docs and must be checked in the admin before relying on them.
+> To be verified against current official documentation in design step 0a.
 
 **Theme structure**
 - Modular sections and composable blocks (Online Store 2.0), reusable.
-- Shopify injects speculation rules and, when needed, the `es-module-shims` polyfill for import maps; the theme must not load its own copy. ([platform performance](https://shopify.dev/docs/storefronts/themes/best-practices/performance/platform))
 
 **Catalog**
 - Products with and without variants, collections and subcategories.
-- Metafields and metaobjects (definitions in `dev/docs/data-model.md`, see P10).
-- Unit prices: set per variant in the admin, shown with `unit_price_with_measurement`; available only to stores located in the EU or Switzerland. Grams (`G`) is a supported unit. ([changelog](https://shopify.dev/changelog/posts/new-liquid-filter-for-displaying-unit-prices), [filter](https://shopify.dev/docs/api/liquid/filters/unit_price_with_measurement), [unit pricing](https://help.shopify.com/en/manual/products/details/product-pricing/unit-pricing))
-- No native "lowest price in the previous 30 days" field: the EU price rule needs a stored value (see `dev/docs/data-model.md`).
-- Reviews: product rating apps write the standard `reviews.rating` and `reviews.rating_count` metafields and the standard product review metaobject; themes read those. Shopify's own Product Reviews app is no longer available on the App Store. ([standard definitions](https://shopify.dev/docs/apps/build/metafields/list-of-standard-definitions), [review metaobject](https://shopify.dev/docs/apps/build/metaobjects/standard-review-metaobject), [app listing](https://apps.shopify.com/product-reviews))
-- Structured data: the `structured_data` filter outputs a schema.org `Product` (or `ProductGroup` when the product has variants) or `Article`, filled from admin data, with no parameters. ([filter](https://shopify.dev/docs/api/liquid/filters/structured_data))
+- Metafields and metaobjects.
 
-**Search and filters** (Search & Discovery)
-- Standard filters: availability, category, price, product type, tags, vendor. Custom filters: product options, product/variant/category metafields (single line text, integer, decimal, true/false, metaobject reference). ([filters](https://help.shopify.com/en/manual/online-store/search-and-discovery/filters), [storefront filtering](https://shopify.dev/docs/storefronts/themes/navigation-search/filtering/storefront-filtering))
-- Limits: 25 filters per store; up to 100 values displayed per filter; collections over 5,000 products show no filters; filters use AND between groups, OR between values.
-- Predictive Search API and `sort_by` URL parameters (manual, best-selling, title, price, created).
+**Search and filters**
+- Dynamic filters: list, swatch, price range, boolean.
+- Predictive Search.
 
 **Pricing and purchase**
-- Sale and compare-at prices, promotions, unit prices (above).
+- Sale and compare-at prices, promotions, unit prices.
 - Gift cards.
-- Subscriptions and in-store pickup: not planned (dev/BRIEF.md).
-- Gift message: no native checkout field. Cart attributes (key/value pairs set from the cart, carried to the order) and the cart note are the theme-side options. ([cart attributes](https://shopify.dev/docs/api/storefront/2026-07/objects/Attribute))
+- Subscriptions and in-store pickup, if planned.
 
 **International markets**
-- Up to 20 languages on Basic; language URLs use subfolders such as `/en/`. Market count and currency count per plan: *not stated*. ([language requirements](https://help.shopify.com/en/manual/international/languages/requirements))
-- Automatic redirection (Online Store › Preferences): country/region (geolocation) and language (browser language). Visitors from the EU on an EU country-code domain (including `.it`) are not redirected by country. Shopify's Geolocation app was shut down on 2025-03-24; Shopify says EU-ccTLD stores that need consent-based localization must use a third-party app. ([automatic redirection](https://help.shopify.com/en/manual/international/automatic-redirection), [geolocation](https://help.shopify.com/en/manual/international/geolocation))
-- Automatic country detection (pre-selecting the market) is Shopify Plus only; the Ajax "browsing context suggestions" approach requires more than one market. ([theme Markets](https://shopify.dev/docs/storefronts/themes/markets), [localization discovery](https://shopify.dev/docs/storefronts/themes/markets/localization-discovery))
-- Market-specific theme content in the primary language renders only on plans that include market-specific theme customization; translations render on every plan. ([theme Markets](https://shopify.dev/docs/storefronts/themes/markets))
-- Shipping is restricted by the zones in shipping profiles (shipping options by market are in early access). ([shipping options](https://help.shopify.com/en/manual/fulfillment/setup/shipping-options))
-- Translate & Adapt is installed automatically when a language is added; AI translations with weekly auto-sync. ([Translate & Adapt](https://help.shopify.com/en/manual/international/languages/translate-adapt-app))
+- Multiple currencies and languages.
 - Content of variable length.
 
 **Third-party apps**
-- Reviews, wishlist and subscriptions come from apps: provide slots and neutral styling for their widgets.
+- Reviews, wishlist and subscriptions often come from apps: provide slots and neutral styling for their widgets.
 
 **Shopify-controlled styling**
-- Accelerated checkout buttons are styled only through CSS custom properties: `--shopify-accelerated-checkout-button-block-size` (25–55 px; default 44 px on product pages), `…-button-inline-size` (cart only), `…-button-border-radius` (default 0 on product pages, 4 px on cart), `…-button-box-shadow`, and the loading skeleton's background and opacity. Brand colors and labels stay Shopify's. ([accelerated checkout](https://shopify.dev/docs/storefronts/themes/pricing-payments/accelerated-checkout))
-- `<shopify-account>` is styled through its CSS variables (accent, background, text, body font, dialog position). ([shopify-account](https://shopify.dev/docs/api/storefront-web-components/components/shopify-account))
-- Native cookie banner: colors, position, content (texts) and regions are set in Settings › Customer privacy; no theme-editor or CSS styling *stated*. Default regions: UK and EEA when they have active markets. It is shown on the storefront, cart, checkout and customer account pages, and governs Shopify tools and Shopify pixels; manually installed third-party cookies or pixels may need a third-party banner or custom logic. Google Consent Mode, IAB TCF and plan availability: *not stated*. ([privacy settings](https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/privacy-settings))
-- Theme editor color schemes: a `color_scheme_group` setting defines the scheme fields; `role` mappings drive the editor preview (background, text, primary and secondary button, their borders). A `color_palette` setting (2–20 named colors) can limit merchant color pickers to brand colors. ([input settings](https://shopify.dev/docs/storefronts/themes/architecture/settings/input-settings), [color system](https://shopify.dev/docs/storefronts/themes/best-practices/design/color-system))
-- Fonts: the `font_picker` setting offers the Shopify font library and system fonts (`system_ui_n4`, `sans_serif_n4`, `serif`, `mono`); fonts not in the library are self-hosted in `assets/`. ([fonts](https://shopify.dev/docs/storefronts/themes/architecture/settings/fonts), [self-host](https://shopify.dev/docs/storefronts/themes/best-practices/performance/self-host-web-fonts), [system fonts](https://shopify.dev/docs/storefronts/themes/best-practices/performance/use-system-fonts))
+- Accelerated checkout buttons (Shop Pay, Apple Pay…) have largely fixed styling: design the purchase form around them.
 
 **Checkout and customer accounts**
-- Hosted by Shopify. On Basic, branding is set in the checkout and accounts editor: logo (left, center or right, width in px), header background and accent, main background, accent and button colors, order-summary background, accent and image, error color, a color palette, and heading and body fonts chosen from a list. Background images in the header and main area were removed on 2026-02-05. Corner radius, button shape and custom fonts are *not stated* for Basic; the Checkout and Accounts Configuration API (full design tokens) is Plus only. ([checkout style](https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/checkout-style), [configuration API](https://shopify.dev/docs/apps/build/checkout/styling/checkout-and-accounts-configuration))
-- Tokens that apply there: logo, the colors above, and the two fonts (pick theme fonts that exist in the checkout font list).
-- Checkout UI extensions on the information, shipping and payment steps are Plus only. On Basic, apps can add UI only on the Thank you and Order status pages and in customer accounts; Checkout Blocks is available with restrictions. ([technologies](https://shopify.dev/docs/apps/build/checkout/technologies), [checkout apps](https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/checkout-apps))
-- Native checkout fields: company name and company VAT number (EU/UK cross-border reverse charge only). For an Italian store shipping to Italy, *Codice Fiscale* and *PEC* fields are active by default, optional for the buyer, and can't be turned off; if filled, the merchant must issue an invoice. No native *Partita IVA* or SDI code field. ([form options](https://help.shopify.com/en/manual/checkout-settings/checkout-form-options), [international considerations](https://help.shopify.com/en/manual/international/shipping/international-considerations))
-- Customer accounts: legacy accounts were deprecated on 2026-02-26; account, login, registration, orders and addresses pages are rendered by Shopify, share the checkout branding (with per-page logo and color overrides), and the theme only adds `<shopify-account>` to the header. ([deprecation](https://shopify.dev/changelog/posts/legacy-customer-accounts-are-deprecated), [templates](https://shopify.dev/docs/storefronts/themes/architecture/templates), [account component](https://shopify.dev/docs/storefronts/themes/customer-engagement/account-component), [customize accounts](https://help.shopify.com/en/manual/customers/customer-accounts/customize-customer-accounts/customize))
-
-**Apps in dev/BRIEF.md**
-- Contact form (`{% form 'contact' %}`): extra `contact[...]` inputs are allowed; submissions are emailed to the store's sender address; the subject line can't be changed. Conditional fields are theme markup and JavaScript. ([theme contact form](https://shopify.dev/docs/storefronts/themes/customer-engagement/add-contact-form), [help](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/add-contact-page))
-- Shopify Email (App Store listing now titled "Shopify Messaging"): first 10,000 emails a month free, then from USD 1 per 1,000; works with Shopify Forms. Double opt-in: *not stated* on these pages. ([listing](https://apps.shopify.com/shopify-email))
-- Shopify Shipping: available for stores shipping from Italy, with BRT, Poste Italiane and DHL Express. Poste Italiane is domestic only, at rates from Shopify's own account (no merchant contract); identity verification may be required. ([carriers](https://help.shopify.com/en/manual/shipping/shopify-shipping/shipping-labels/shipping-carriers/poste-italiane))
-- Product reviews: no Shopify-made app; a third-party app is chosen at the commerce switch (see Reviews above).
-- Italian e-invoicing (SDI): no native feature; needs an app. On Basic it can't add fields to the checkout steps (see above).
-- Gift message at checkout: not possible on Basic (see Pricing and purchase).
+- Hosted by Shopify, with customization limited to the branding the plan allows.
+- Specify which tokens (colors, fonts, radius, logo) apply there.
 
 ---
 
@@ -86,15 +59,15 @@ Build from scratch only what *is* the design: the UI of atoms, molecules and org
 | # | Area | Decision | Notes |
 |---|---|---|---|
 | P1 | Cookie consent | **Shopify native cookie banner** (Admin › Settings › Customer privacy). No custom banner. | Only colors and texts can be customized. The Cookie Consent Banner gets a mapping artboard instead of a full design: token colors → native banner settings, and "Reject" must stay as prominent as "Accept". |
-| P2 | Language selection | **No automatic redirection and no geolocation app.** One market; the theme's Localization Selector (native `localization` form) offers the storefront languages in dev/BRIEF.md. | Country redirection does nothing with one market, and EU visitors on an EU country-code domain aren't redirected by country anyway. Shopify's Geolocation app was shut down on 2025-03-24, and browsing-context suggestions need more than one market. Revisit if a second market is added. |
+| P2 | Country and language suggestion | **Shopify's native redirection** (Settings › Domains: automatic domain redirection and automatic browser language redirection). With an EU top-level domain, a **third-party geolocation app** instead, which asks before redirecting. | Shopify's own Geolocation app was shut down on 2025-03-24. Shopify says stores with an EU top-level domain still need a consent-based approach, hence the app. The theme's Localization Selector (native `localization` form) stays in both cases. Drop this row for single-market stores. |
 | P3 | Newsletter | **Native Shopify form** (`{% form 'customer' %}`), with marketing consent stored in Shopify. | Double opt-in is configured in the admin. Back-in-stock signup, if needed, comes from the email marketing app. |
-| P4 | Popover positioning | **No Floating UI.** | Popover API + native CSS anchor positioning, Baseline since January 2026 (MDN). A minimal `@supports` fallback (below the trigger, full width on mobile) covers the rest, such as Samsung Internet, which Baseline doesn't track. |
+| P4 | Popover positioning | **No Floating UI.** | Popover API + native CSS anchor positioning, supported by the main browsers in P6 (at 2026-12: Safari 26+, Firefox 147+, Chrome/Edge 125+). A minimal `@supports` fallback (below the trigger, full width on mobile) covers the rest, such as partial implementations in Samsung Internet. |
 | P5 | Tokens → CSS | **Style Dictionary v5** (dev dependency, Node.js 22+). | Reads `dev/design/tokens.json` (DTCG) and generates the token CSS. Custom transforms for mobile/desktop pairs and `clamp()`. |
 | P6 | Browser support | **Shopify's theme browser requirements** (see below). | Layout, browsing and purchase must work in every listed browser. Older versions aren't supported. |
 | P7 | Tracking and analytics | **Shopify Customer Events:** app pixels, or custom pixels (Settings › Customer events) for tools without an app (e.g. GTM). No tracking `<script>` in theme files. | Pixels follow the visitor's consent from the cookie banner and also receive checkout events, which theme scripts can't see. Google Consent Mode is set inside the custom pixel. |
-| P8 | Structured data | **One JSON-LD snippet** for Product, Organization and BreadcrumbList, rendered from Liquid. Product has no Offer in catalog mode and one Offer per variant in commerce mode. | `priceCurrency` from `cart.currency.iso_code`, not the shop currency; `price` as a plain decimal (`price \| divided_by: 100.0`), never `money_without_currency`, which breaks in comma-decimal locales. Same output on mobile and desktop. Shopify's `structured_data` filter always outputs offers with prices and takes no parameters, so it can't serve catalog mode; reconsider it for Product at the commerce switch. No Article: no blog in v1. |
+| P8 | Structured data | **One JSON-LD snippet** for Product (with Offer per variant), Organization, BreadcrumbList and Article, rendered from Liquid. | `priceCurrency` from `cart.currency.iso_code`, not the shop currency; `price` as a plain decimal (`price \| divided_by: 100.0`), never `money_without_currency`, which breaks in comma-decimal locales. Same output on mobile and desktop. Check in step 0a whether Shopify now offers a Liquid filter that generates it. |
 | P9 | JavaScript and CSS build | **No build step.** Plain ES modules in `assets/` loaded with `type="module"`, resolved through one import map in `theme.liquid`; `modulepreload` for modules needed above the fold; one module per custom element, loaded only by the section that uses it. No bundler, no TypeScript: type checking through `// @ts-check` and JSDoc. CSS uses cascade layers, e.g. `@layer tokens, base, components, utilities`. | Matches Skeleton and keeps the theme editable in Shopify's code editor. The only generated file is the token CSS (P5). Layers keep app-widget CSS from overriding theme styles by accident. **Revisit if** a runtime npm dependency is approved, or the PDP's JavaScript exceeds 50 KB compressed. |
-| P10 | Product data model | **Metafields** for facts that belong to one product (e.g. net weight, servings, tasting notes; never the harvest year, see dev/BRIEF.md). **Metaobjects** for entities shared across products (e.g. producers, certifications, allergens). | Definitions (namespace.key, type, validation, which template shows them) are listed in `dev/docs/data-model.md`, drafted in design step 0a from the product information in dev/BRIEF.md, and created in the admin before Phase 4b. |
+| P10 | Product data model | **Metafields** for facts that belong to one product (e.g. harvest date, ingredients). **Metaobjects** for entities shared across products (e.g. producers, certifications, allergens). | Definitions (namespace.key, type, validation, which template shows them) are listed in `dev/docs/data-model.md`, drafted in design step 0a from the product information in dev/BRIEF.md, and created in the admin before Phase 4b. |
 
 ## Browser support (P6)
 
@@ -104,7 +77,7 @@ Build from scratch only what *is* the design: the UI of atoms, molecules and org
 | Desktop | Firefox | Latest 3 |
 | Desktop | Edge | Latest 2 |
 | Desktop | Safari (macOS) | Latest 2 |
-| Mobile | Safari (iOS) | Latest 2 |
+| Mobile | Safari (iOS) | Latest 2 (at 2026-12: Safari 26 and 27) |
 | Mobile | Chrome (Android and iOS) | Latest 3 |
 | Mobile | Samsung Internet | Latest 2 |
 | In-app | Webviews of the social platforms that send traffic (dev/BRIEF.md), e.g. Instagram, Facebook, Pinterest | Latest release, Android and iOS |
@@ -127,7 +100,7 @@ Rules:
 |---|---|---|
 | Layout and grids | CSS Grid, subgrid, container queries | Everywhere |
 | Modal, drawer | `<dialog>` with `showModal()`, `::backdrop`, `inert` | Everywhere |
-| Dropdown, mega menu, toggletip | Popover API (`auto` and `manual`; not `hint`, unverified) | Everywhere |
+| Dropdown, mega menu, toggletip | Popover API | Everywhere |
 | Positioning popovers next to their trigger | CSS anchor positioning (P4) | Needs fallback |
 | Accordion | `<details>` / `<summary>` | Everywhere |
 | Accordion open/close animation | `::details-content` | Enhancement only |
@@ -183,4 +156,4 @@ Rules:
 | Animation libraries (GSAP, Motion) | CSS transitions and the Web Animations API cover the motion specs on the canvas's Foundations page, and the animation skills work on those. |
 | Icon fonts and icon libraries (Font Awesome, …) | Icons are SVG snippets in the theme. An icon font loads hundreds of glyphs to use a few dozen, and is less accessible. |
 | Headless (Hydrogen) | Outside the scope of this kit, which is built on a Liquid theme. |
-| Custom cookie banner, CMP app | See P1. Google Consent Mode runs through the native banner and custom pixels (P7). Revisit if a legal or advertising requirement needs something the native banner can't do, e.g. per-vendor consent (IAB TCF). Checked 2026-12-10: Shopify's docs don't state Google Consent Mode or TCF support for the native banner; confirm in the admin before any tracking is added. |
+| Custom cookie banner, CMP app | See P1. Google Consent Mode runs through the native banner and custom pixels (P7). Revisit if a legal or advertising requirement needs something the native banner can't do, e.g. per-vendor consent (IAB TCF); check this in design step 0a. |

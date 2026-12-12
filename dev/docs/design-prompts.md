@@ -1,11 +1,12 @@
 # Design prompt sequence (one canvas, many pages)
 
 Before you start:
-1. The kit's `template/` contents are in the project root, and dev/BRIEF.md is filled in. Claude Code loads `.claude/CLAUDE.md` automatically; it imports the design workflow and points to everything else.
+1. The kit's `template/` contents are in the project root, dev/BRIEF.md is filled in, and everything is committed on `main` and pushed to the remote. With a brand phase, the brand phase (`dev/docs/brand-prompts.md`) is done and handed off first. Claude Code loads `.claude/CLAUDE.md` automatically; it imports the design workflow and points to everything else.
 2. Run the steps in order. Spread them over several days: artboards use many tokens, and the state is saved in `dev/STATE.md`. Run one step or batch per session (see "Sessions" in `.claude/CLAUDE.md`).
+3. Each step has its own branch: Claude creates it from `main`, commits after each batch, pushes it when the step is done and, after your OK, merges it into `main` and pushes `main` (see "Git" in `.claude/CLAUDE.md`).
 
 How the canvas grows:
-- Only step 0c uses `/design`: it creates the single canvas. Every later step is a regular prompt that adds a page to that same canvas.
+- Only step 1 uses `/design`: it creates the single canvas. Every later step is a regular prompt that adds a page to that same canvas.
 - If you edit artboards by hand on the canvas, save before sending the next prompt. Claude must not overwrite your edits.
 
 **Batches.** Steps 3, 4 and 6 cover dozens of components. They start with a plan that splits the page into batches of about 6 components; each batch is one prompt:
@@ -37,20 +38,10 @@ When the interview is done:
 Update dev/BRIEF.md with what we agreed during the grilling session. Then prune the component inventory in dev/docs/design-spec.md against dev/BRIEF.md and dev/docs/platform.md: for each component, keep it, drop it (out of scope for v1) or mark it as provided by Shopify or an app (mapping artboard only). Show me the list and wait for my OK, then apply it and add one Decision log entry per change.
 ```
 
-## Step 0c — Create the canvas: Rebranding page
+## Step 1 — Create the canvas: Directions page
 
 ```
-/design Follow dev/BRIEF.md and dev/docs/design-spec.md. Create the single design canvas, titled as in dev/BRIEF.md ("Canvas title"). Set up the canvas pages listed in "Artboard conventions" in dev/docs/design-spec.md, and fill only the "Rebranding" page for now: 5 complete rebranding proposals, each starting from the current logo and palette in dev/BRIEF.md ("Existing assets") and saying what it keeps, changes and drops. They are clearly distinct, not variations on one idea: each differs from the others in logo idea, palette and typography. The logo can be redrawn freely: at least 2 of the 5 keep the crocus as the mark (redrawn), the others may start from another brand source in dev/BRIEF.md. In every proposal "del Taburno" is part of the name and legible at the smallest logo size, to avoid confusion with the Zafferano tableware brand. One row of artboards per proposal, with a title note naming it, then: concept and rationale against the brief (personality, audience, what to avoid, competitors); the logo system (primary lockup, horizontal and stacked versions, the mark alone, minimum sizes with "del Taburno" legible, on light, dark and photo backgrounds), drawn on the artboard; palette with roles and contrast ratios; type pairing from the Shopify font library (D-014) with a short scale; brand elements (graphic motif if any, iconography stance, photography treatment); one positioning line in the default storefront language; and applications: the jar card tag and label, an Instagram post, and the website header and hero on mobile and desktop. Finish with a comparison artboard covering strengths, risks and your recommendation. Annotations in English; brand and website copy in the default storefront language. When published, write the canvas link and the path of its project/ folder into "Current state" in dev/STATE.md.
-```
-
-After step 0c:
-- pick a proposal (you can tweak it on the canvas);
-- tell Claude Code: `Add a Decision log entry for rebranding proposal [X] and its key traits, superseding D-025 and D-026 where they no longer apply, and point "Chosen rebranding" in dev/STATE.md to it. Update "Existing assets" in dev/BRIEF.md (logo, palette, typefaces) to the chosen proposal. On the Rebranding page, mark proposal [X] as chosen and the others as archived.`
-
-## Step 1 — Directions page
-
-```
-Follow dev/BRIEF.md, dev/docs/design-spec.md and the chosen rebranding (dev/STATE.md). On the canvas (link in dev/STATE.md), fill the "Directions" page: 5 clearly distinct visual directions for the website, not variations on one idea, all built on the chosen rebranding: its logo is fixed; its palette and typefaces are anchors. Directions differ from each other in palette use (leading colour, proportions, neutrals), type pairing and scale, and shape language. One of the five is each direction listed in dev/BRIEF.md ("Directions to include"), adapted to the chosen rebranding. One row of artboards per direction, with a title note naming it, then: concept and rationale against the brief, moodboard described in words, indicative palette with contrast ratios, type pairing with scale, shape language (radius, borders, density), photography treatment, motion tone, then a preview of the homepage hero, a product card and the PDP above the fold, on mobile and desktop. Finish with a comparison artboard covering strengths, risks and your recommendation. Annotations in English; website copy in the default storefront language. Edit the existing canvas; do not create a new one.
+/design Follow dev/BRIEF.md and dev/docs/design-spec.md. Create the single design canvas, titled as in dev/BRIEF.md ("Canvas title"). Set up the canvas pages listed in "Artboard conventions" in dev/docs/design-spec.md, and fill only the "Directions" page for now: 5 clearly distinct visual directions, not variations on one idea: each differs from the others in at least palette, typography and shape language. One row of artboards per direction, with a title note: concept and rationale against the brief, moodboard described in words, indicative palette with contrast ratios, type pairing with scale, shape language (radius, borders, density), photography treatment, motion tone, then a preview of the homepage hero, a product card and the PDP above the fold, on mobile and desktop. Finish with a comparison artboard covering strengths, risks and your recommendation. Annotations in English; website copy in the default storefront language. When published, write the canvas link and the path of its project/ folder into "Current state" in dev/STATE.md. Don't close the step yet: it ends when I pick a direction.
 ```
 
 After step 1:
@@ -64,6 +55,18 @@ Critique of the chosen direction (optional, recommended):
 ```
 
 If the critique raises points you agree with, apply them by editing the canvas, then log them.
+
+Then: `Close step 1.`
+
+**With a brand phase**, use this prompt instead of the one above: the brand phase already chose the identity, so step 1 creates the canvas and turns the identity into one UI direction, without exploring alternatives.
+
+```
+/design Follow dev/BRIEF.md, dev/docs/design-spec.md and the brand identity: dev/brand/identity.md, the logo files in dev/brand/logo/ and the brand canvas (its project/ folder: "Brand canvas files" in dev/STATE.md). Create the single design canvas, titled as in dev/BRIEF.md ("Canvas title"); it's separate from the brand canvas. Set up the canvas pages listed in "Artboard conventions" in dev/docs/design-spec.md, and fill only the "Directions" page, with one direction: the brand identity applied to the UI. Use the brand's palette, typefaces, logo and imagery as they are, and propose what the brand doesn't define: shape language (radius, borders, density), UI type scale, motion tone and how the brand's boldness shows in the interface. A title note gives the rationale against the brand identity, then a preview of the homepage hero, a product card and the PDP above the fold, on mobile and desktop. Annotations in English; website copy in the default storefront language. When published, write the canvas link and the path of its project/ folder into "Current state" in dev/STATE.md. Wait for my OK on the UI choices, then add a Decision log entry for the direction and point "Chosen visual direction" in dev/STATE.md to it.
+```
+
+If the design canvas already exists (a brand phase added to a project already in design), don't use `/design`: send the same prompt without `/design`, and replace "Create the single design canvas … separate from the brand canvas. Set up the canvas pages …" with "Edit the existing design canvas (link in dev/STATE.md): on the Directions page, mark the earlier directions as archived and add one direction". Pages filled before the brand phase are reviewed when their steps are redone.
+
+The critique above is optional here too, on the new direction. Then: `Close step 1.`
 
 ## Step 2 — Foundations, Tokens and tokens.json
 

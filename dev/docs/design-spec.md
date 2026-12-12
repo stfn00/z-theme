@@ -101,7 +101,7 @@ Every visual choice needs a rationale tied to the brand.
 - Product and editorial photography.
 - Standard aspect ratios, composition, cropping with focal point.
 - Image backgrounds.
-- Galleries with video and 3D: designed later, when assets exist (D-040); v1 galleries are images only.
+- Galleries with video and 3D.
 - Placeholders for missing images.
 - Consistent color treatment; how to handle inconsistent photography.
 
@@ -148,27 +148,24 @@ Hierarchical naming, consistent across all artboards. On artboards, tokens are s
 
 ## Component inventory
 
-> Pruned in design step 0b against dev/BRIEF.md and dev/docs/platform.md (Decision log D-033 to D-046). Dropped items are listed at the end with their entry; items not designed now are also in "Designed later" in dev/BRIEF.md. **(mapping)** = provided by Shopify or an app: one mapping artboard, see "What a component artboard must show".
+> A generic starting list. In step 0b it is pruned against dev/BRIEF.md: each removed item gets a Decision log entry ("out of scope for v1" or "provided by Shopify or an app", see dev/docs/platform.md).
 
 **Atoms**
-Text, Heading, Icon, Logo, Link, Button, Icon Button, Input, Textarea, Select, Checkbox, Radio Button, Label, Badge, Tag, Chip, Price, Divider, Image, Spinner, Skeleton, Tooltip, Progress Indicator.
+Text, Heading, Icon, Logo, Link, Button, Icon Button, Input, Textarea, Select, Checkbox, Radio Button, Switch, Label, Badge, Tag, Chip, Price, Rating Star, Divider, Image, Avatar, Spinner, Skeleton, Color Swatch, Tooltip, Progress Indicator.
 
 **Molecules**
-Form Field, Search Input, Quantity Selector, Price Group, Product Badge Group, Product Variant Selector, Breadcrumbs, Pagination, Accordion Item, Tab Item, Navigation Item, Filter Option, Filter Chip, Price Range Filter (hidden in catalog mode), Sort Selector (price sorts hidden in catalog mode), Newsletter Input, Notification / Toast, Product Availability, Delivery Information, Discount Indicator, Free Shipping Progress, Payment Method Group (accelerated checkout buttons: mapping section), Trust Badge Group, Localization Selector.
+Form Field, Search Input, Quantity Selector, Price Group, Product Rating, Product Badge Group, Product Variant Selector, Color Swatch Group, Breadcrumbs, Pagination, Accordion Item, Tab Item, Navigation Item, Filter Option, Filter Chip, Price Range Filter, Sort Selector, Newsletter Input, Notification / Toast, Product Availability, Delivery Information, Discount Indicator, Free Shipping Progress, Payment Method Group, Trust Badge Group, Wishlist Button, Localization Selector.
 
 **Organisms**
-- Structure: Announcement Bar, Header, Desktop Navigation, Dropdown Menu, Mobile Navigation, Footer.
+- Structure: Announcement Bar, Header, Desktop Navigation, Mega Menu, Mobile Navigation, Footer.
 - Containers: Modal, Drawer.
 - Search: Search Overlay, Predictive Search.
-- Consent: Cookie Consent Banner **(mapping)**.
-- Product: Product Card, Product Grid, Product Gallery (images only), Product Information, Product Purchase Form, Sticky Add to Cart (mobile; *Richiedi informazioni* in catalog mode), Quick Add, Format Guide (format comparison inside the PDP).
-- Request: Request Form (main conversion in catalog mode: type selector, conditional fields, success state).
-- Related products: Product Recommendations, Recently Viewed Products, Complementary Products (each with a hidden state when there is nothing to show).
-- Collections: Collection Card, Collection Navigation, Collection Filters (price filter hidden in catalog mode), Filter Drawer.
+- Consent: Cookie Consent Banner.
+- Product: Product Card, Product Grid, Product Gallery, Product Information, Product Purchase Form, Sticky Add to Cart (mobile), Quick Add, Size / Format Guide.
+- Related products: Product Recommendations, Product Comparison, Recently Viewed Products, Complementary Products.
+- Collections: Collection Card, Collection Navigation, Collection Filters, Filter Drawer.
 - Cart: Cart Item, Cart Drawer, Cart Summary.
-- Content and marketing: Promotional Banner, Hero Section, Editorial Section, Image with Text, Multicolumn Section, How-to-use Steps, Field Calendar, Captioned Gallery, Newsletter Section, FAQ Section, Trust and Benefits Section.
-
-Page placement: Request Form on Organisms – Commerce; How-to-use Steps, Field Calendar and Captioned Gallery on Organisms – Content.
+- Content and marketing: Promotional Banner, Hero Section, Editorial Section, Image with Text, Multicolumn Section, Reviews Section, Newsletter Section, FAQ Section, Trust and Benefits Section.
 
 **Templates**
 Structure, hierarchy and assembly rules only:
@@ -177,31 +174,18 @@ Structure, hierarchy and assembly rules only:
 - Product Listing Page (PLP).
 - Product Detail Page (PDP).
 - Search Results.
-- Cart (renders the request form in catalog mode, D-013).
-- Checkout branding **(mapping)**.
-- Customer Account **(mapping)**, commerce mode only.
-- Login and Registration **(mapping)**, commerce mode only.
+- Cart.
+- Customer Account.
+- Login and Registration.
 - Contact.
 - About.
 - Editorial Page.
+- Blog Listing.
+- Blog Article.
 - Legal and Policy.
 - 404.
 - Password Page.
-
-**Not in v1**
-
-| Item | Status | Decision |
-|---|---|---|
-| Switch | Dropped | D-033 |
-| Avatar | Dropped | D-034 |
-| Color Swatch, Color Swatch Group | Dropped | D-035 |
-| Wishlist Button | Dropped | D-036 |
-| Gift Card template | Dropped | D-037 |
-| Rating Star, Product Rating, Reviews Section | Designed later: commerce switch | D-015, D-038 |
-| Blog Listing, Blog Article | Designed later: v1.1 (recipes) | D-039 |
-| Product Gallery video and 3D states | Designed later: when assets exist | D-040 |
-| Mega Menu | Replaced by Dropdown Menu | D-041 |
-| Size / Format Guide, Product Comparison | Replaced by Format Guide | D-042 |
+- Gift Card.
 
 ---
 
@@ -253,18 +237,17 @@ Structure, hierarchy and assembly rules only:
 - Every artboard has a header: title, atomic level, one-line purpose.
 - One artboard per component or foundation topic.
 - **The whole design system lives on one canvas**, split into these pages:
-  1. Rebranding
-  2. Directions
-  3. Foundations
-  4. Tokens
-  5. Atoms
-  6. Molecules
-  7. Organisms – Structure
-  8. Organisms – Commerce
-  9. Organisms – Content
-  10. Templates – Commerce
-  11. Templates – Content & Account
-  12. Guidelines
+  1. Directions
+  2. Foundations
+  3. Tokens
+  4. Atoms
+  5. Molecules
+  6. Organisms – Structure
+  7. Organisms – Commerce
+  8. Organisms – Content
+  9. Templates – Commerce
+  10. Templates – Content & Account
+  11. Guidelines
 - Within a page, artboards follow the inventory order. Related artboards are grouped in rows, and each row has a title note.
 
 **Specs and annotations**

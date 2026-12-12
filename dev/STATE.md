@@ -4,18 +4,37 @@ The only file read at every session start, so keep it short. Update it in place 
 
 ## Current state
 
-- **Phase:** design (becomes "theme development" at the handoff)
+- **Phase:** design (with a brand phase: brand, then design at the brand handoff; becomes "theme development" at the design handoff)
+- **Branding:** none / keep name / from naming (from dev/BRIEF.md)
+- **Brand version:** — (with a brand phase: becomes "v1.0 — approved YYYY-MM-DD" at the brand handoff)
+- **Brand canvas link:** — (created in brand step 4)
+- **Brand canvas files:** — (path of the brand canvas's `project/` folder in the working tree)
+- **Chosen identity direction:** — (entry number, after brand step 4)
 - **Design version:** in progress (becomes "v1.0 — approved YYYY-MM-DD" at the handoff)
-- **Canvas link:** — (the single design canvas, created in design step 0c)
+- **Canvas link:** — (the single design canvas, created in design step 1)
 - **Canvas files:** — (path of the canvas's `project/` folder in the working tree)
-- **Chosen rebranding:** — (entry number, after design step 0c)
-- **Chosen visual direction:** — (entry number, after design step 1)
+- **Chosen visual direction:** — (entry number, after design step 1; with a brand phase, derived from the identity direction)
 - **Tokens:** `dev/design/tokens.json` (from design step 2), validated by `dev/scripts/validate-tokens.mjs`
-- **Open decisions:** D-012 (30-day lowest price source, before the commerce switch), D-020 (list price in catalog mode and remote delivery: ask the accountant)
+- **Open decisions:** — (entry numbers; at the handoff each is marked blocking or non-blocking for theme development)
 
 ## Next
 
-- Design step 0c (Rebranding): create the single canvas and fill the Rebranding page with 5 proposals (dev/docs/design-prompts.md). The logo may be redrawn, crocus optional (D-047); D-014 for fonts.
+- Design step 0a (with a brand phase: brand step 0).
+
+## Brand steps
+
+Only with a brand phase; otherwise delete this table. Mark a step ☑ when done; in "keep name" mode, mark step 2 "— (no new names)" when no new names are needed.
+
+| Step | Status |
+|---|---|
+| 0 · Brief stress test | ☐ |
+| 1 · Audit, strategy and architecture | ☐ |
+| 2 · Naming | ☐ |
+| 3 · Verbal identity | ☐ |
+| 4 · Identity directions | ☐ |
+| 5 · Logo | ☐ |
+| 6 · Brand guidelines | ☐ |
+| Handoff to design | ☐ |
 
 ## Design steps
 
@@ -23,10 +42,9 @@ Mark a step ☑ when done. For steps worked in batches (3, 4, 6), write the prog
 
 | Step | Status |
 |---|---|
-| 0a · Shopify constraints and platform decisions | ☑ |
-| 0b · Brief stress test and inventory pruning | ☑ |
-| 0c · Rebranding | ☐ |
-| 1 · Directions | ☐ |
+| 0a · Shopify constraints and platform decisions | ☐ |
+| 0b · Brief stress test and inventory pruning | ☐ |
+| 1 · Directions (with a brand phase: canvas from the brand identity) | ☐ |
 | 2 · Foundations, Tokens, tokens.json | ☐ |
 | 3 · Atoms | ☐ |
 | 4 · Molecules | ☐ |
@@ -41,7 +59,7 @@ Mark a step ☑ when done. For steps worked in batches (3, 4, 6), write the prog
 
 ## Theme phases
 
-Mark a phase ☑ when merged into `main`. For phases worked in batches (2–4c), write the progress, e.g. "batch 2 of 4".
+Mark a phase ☑ in its branch's last commit, before the merge into `main`. For phases worked in batches (2–4c), write the progress, e.g. "batch 2 of 4".
 
 | Phase | Status |
 |---|---|

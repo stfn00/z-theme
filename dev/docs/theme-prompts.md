@@ -6,13 +6,13 @@ Every implementation phase works the same way:
 1. **Plan:** Claude lists files, settings and open questions, then waits for your OK.
 2. **Implement.**
 3. **Verify:** theme check, Shopify AI Toolkit validation, browser check against the artboards.
-4. **Commit:** each validated component or batch is committed on the phase branch, following the Git rules in `dev/docs/theme-workflow.md`.
+4. **Commit:** each validated component or batch is committed on the phase branch, following the Git rules in `.claude/CLAUDE.md` and `dev/docs/theme-workflow.md`.
 5. **Close the phase:**
    - update dev/STATE.md;
    - log any approved deviation in the Decision log;
    - Claude runs `/code-review` on the phase branch and fixes the findings you approve;
-   - after your OK, Claude merges into `main`;
-   - you push.
+   - Claude pushes the phase branch;
+   - after your OK, Claude merges it into `main` and pushes `main`.
 
 ---
 
@@ -23,7 +23,7 @@ Every implementation phase works the same way:
    ```
    /grill-me the theme development plan in dev/docs/theme-prompts.md, against dev/BRIEF.md, .claude/rules/product-requirements.md and dev/docs/theme-workflow.md
    ```
-   Then: `Update dev/docs/theme-prompts.md and dev/docs/theme-workflow.md with what we agreed.`
+   Then: `Update dev/docs/theme-prompts.md and dev/docs/theme-workflow.md with what we agreed, on branch phase-plan, and close it like a phase.`
 
 **Store data, in parallel (you, in the Shopify admin).** The theme can only be tested with realistic data, taken from dev/BRIEF.md:
 - **Catalog:**
@@ -50,14 +50,12 @@ Follow CLAUDE.md. Set up the project. The repository root becomes the theme; eve
 1. Git:
    - check the repository state (git status, current branch);
    - check that .gitignore (shipped with the kit) covers dev/node_modules/, .impeccable/, .env, .claude/settings.local.json and OS files;
-   - make .githooks/pre-commit executable, and tell me the exact command to point git at .githooks/. I run it myself, because you may not change git config. Wait until I confirm it's done;
-   - if the repository has no commits yet, make an initial commit on main with the existing files (.claude/ with CLAUDE.md, settings.json, rules/ and hooks/; .githooks/; dev/; .gitignore; .shopifyignore);
-   - then create and work on branch phase-0-setup.
+   - create and work on branch phase-0-setup.
 2. Create the theme following https://shopify.dev/docs/storefronts/themes/getting-started/create (check it in the Shopify AI Toolkit docs). shopify theme init clones Skeleton into a new folder, so run it in a temporary folder outside the repository, then:
    - move Skeleton's theme folders (assets/, blocks/, config/, layout/, locales/, sections/, snippets/, templates/) to the repository root;
    - never copy its .git folder;
    - list every other file it ships (README, LICENSE, .github/, .gitignore, .shopifyignore, .theme-check.yml, …) and propose for each: merge into ours, keep at the root because the CLI or theme check needs it there, or leave out. Read its README before deleting the temporary folder. Wait for my OK.
-   If the design canvas folder sits at the root, leave it there and add it to .shopifyignore.
+   If the design canvas folder, or the brand canvas folder, sits at the root, leave it there and add it to .shopifyignore.
    Don't run theme dev yet: I do the first run myself (shopify theme dev --path . --store <my-store>), because it needs my login; I'll also check that nothing from dev/ or .claude/ is uploaded. Steps 4–5 of that guide (theme push, theme publish) are mine too.
 3. Read dev/docs/platform.md. Then read Skeleton's README and structure, and its conventions for CSS, JavaScript, theme blocks, snippets and locales.
 4. Propose how our rules fit Skeleton:
