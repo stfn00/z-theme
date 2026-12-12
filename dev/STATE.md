@@ -4,8 +4,8 @@ The only file read at every session start, so keep it short. Update it in place 
 
 ## Current state
 
-- **Phase:** design (with a brand phase: brand, then design at the brand handoff; becomes "theme development" at the design handoff)
-- **Branding:** none / keep name / from naming (from dev/BRIEF.md)
+- **Phase:** brand (becomes design at the brand handoff, then "theme development" at the design handoff)
+- **Branding:** from naming
 - **Brand version:** — (with a brand phase: becomes "v1.0 — approved YYYY-MM-DD" at the brand handoff)
 - **Brand canvas link:** — (created in brand step 4)
 - **Brand canvas files:** — (path of the brand canvas's `project/` folder in the working tree)
@@ -15,11 +15,11 @@ The only file read at every session start, so keep it short. Update it in place 
 - **Canvas files:** — (path of the canvas's `project/` folder in the working tree)
 - **Chosen visual direction:** — (entry number, after design step 1; with a brand phase, derived from the identity direction)
 - **Tokens:** `dev/design/tokens.json` (from design step 2), validated by `dev/scripts/validate-tokens.mjs`
-- **Open decisions:** — (entry numbers; at the handoff each is marked blocking or non-blocking for theme development)
+- **Open decisions:** D-018 (trademark lawyer), D-019 (native English check of top 3 names), D-020 (biscuit partner), D-021 (jar and vial dimensions, needed by brand step 4). None blocks brand steps 1–2.
 
 ## Next
 
-- Design step 0a (with a brand phase: brand step 0).
+- Brand step 1 · Audit, strategy and architecture (branch `brand-1-strategy`).
 
 ## Brand steps
 
@@ -27,7 +27,7 @@ Only with a brand phase; otherwise delete this table. Mark a step ☑ when done;
 
 | Step | Status |
 |---|---|
-| 0 · Brief stress test | ☐ |
+| 0 · Brief stress test | ☑ |
 | 1 · Audit, strategy and architecture | ☐ |
 | 2 · Naming | ☐ |
 | 3 · Verbal identity | ☐ |

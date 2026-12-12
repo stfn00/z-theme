@@ -2,9 +2,9 @@
 
 <!-- Kit: shopify-claude-kit 6.2.1. Compare with the kit's CHANGELOG.md to see what this project is missing. -->
 
-## Current phase: DESIGN
+## Current phase: BRAND
 
-@../dev/docs/design-workflow.md
+@../dev/docs/brand-workflow.md
 
 <!-- With a brand phase ("Branding" in dev/BRIEF.md is "keep name" or "from naming"), the project starts in the brand phase:
 before the first commit, the two lines above become "## Current phase: BRAND" and "@../dev/docs/brand-workflow.md", and "Phase" in dev/STATE.md becomes brand.
